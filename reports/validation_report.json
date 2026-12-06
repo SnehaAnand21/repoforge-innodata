@@ -37,8 +37,8 @@
     "harbor_nop_reward": null,
     "harbor_oracle_reward": null,
     "notes": [
-      "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 15.98s",
-      "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 16.25s",
+      "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 13.67s",
+      "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.23s",
       "Docker/Harbor CLI not installed on this host; ran local clean-clone pytest matrix + AST mutation testing."
     ]
   },
@@ -80,8 +80,8 @@
     "harbor_nop_reward": null,
     "harbor_oracle_reward": null,
     "notes": [
-      "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 16.33s",
-      "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 18.38s",
+      "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 13.80s",
+      "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 21.80s",
       "Docker/Harbor CLI not installed on this host; ran local clean-clone pytest matrix + AST mutation testing."
     ]
   },
@@ -117,8 +117,8 @@
     "harbor_nop_reward": null,
     "harbor_oracle_reward": null,
     "notes": [
-      "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 20.88s",
-      "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 18.98s",
+      "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.51s",
+      "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.49s",
       "Docker/Harbor CLI not installed on this host; ran local clean-clone pytest matrix + AST mutation testing."
     ]
   },
@@ -160,8 +160,8 @@
     "harbor_nop_reward": null,
     "harbor_oracle_reward": null,
     "notes": [
-      "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 17.70s",
-      "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 17.75s",
+      "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.52s",
+      "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.58s",
       "Docker/Harbor CLI not installed on this host; ran local clean-clone pytest matrix + AST mutation testing."
     ]
   },
@@ -203,8 +203,8 @@
     "harbor_nop_reward": null,
     "harbor_oracle_reward": null,
     "notes": [
-      "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 17.76s",
-      "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 16.60s",
+      "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.44s",
+      "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.69s",
       "Docker/Harbor CLI not installed on this host; ran local clean-clone pytest matrix + AST mutation testing."
     ]
   }
