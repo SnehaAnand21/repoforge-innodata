@@ -5,4 +5,5 @@ __pycache__/
 repos/
 .pytest_cache/
 harbor_out/
+assets/template/
 *.log
