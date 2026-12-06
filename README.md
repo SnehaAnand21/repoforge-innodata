@@ -8,6 +8,7 @@
 
 ### Quick Links (Prototype & Solution Decks)
 - **Working Responsive Prototype (GitHub Pages):** https://snehaanand21.github.io/repoforge-innodata/ *(or run `python server.py` locally at `http://127.0.0.1:8080`)*
+- **Prototype Walkthrough Demo Video (MP4):** [RepoForge_Prototype_Demo_Team_Pacers.mp4](https://github.com/SnehaAnand21/repoforge-innodata/blob/main/RepoForge_Prototype_Demo_Team_Pacers.mp4)
 - **Solution Deck (PDF):** [Innodata_Hackathon_Team_Pacers_Deck.pdf](https://github.com/SnehaAnand21/repoforge-innodata/blob/main/Innodata_Hackathon_Team_Pacers_Deck.pdf)
 - **Solution Deck (Editable PPTX):** [Innodata_Hackathon_Team_Pacers_Deck.pptx](https://github.com/SnehaAnand21/repoforge-innodata/blob/main/Innodata_Hackathon_Team_Pacers_Deck.pptx)
 - **Validation & Mutation Evidence:** [reports/validation_report.md](https://github.com/SnehaAnand21/repoforge-innodata/blob/main/reports/validation_report.md)
