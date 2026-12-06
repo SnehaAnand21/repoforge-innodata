@@ -42,6 +42,9 @@ def main() -> None:
         json.dumps(payload, indent=2), encoding="utf-8"
     )
     shutil.copyfile(WEB_DIR / "index.html", DOCS_DIR / "index.html")
+    mp4 = ROOT / "RepoForge_Prototype_Demo_Team_Pacers.mp4"
+    if mp4.exists():
+        shutil.copyfile(mp4, DOCS_DIR / mp4.name)
     print(f"Exported static prototype to {DOCS_DIR / 'index.html'} and {DOCS_DIR / 'prototype_data.json'}")
 
 

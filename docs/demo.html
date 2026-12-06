@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepoForge — Prototype Walkthrough Demo (Team Pacers)</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #122b4d 0%, #06101e 60%);
+      color: #eef4ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.25rem;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      display: grid;
+      gap: 1rem;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: #0d1b30;
+      border: 1px solid #223b5e;
+      border-radius: 12px;
+      padding: 0.9rem 1.15rem;
+    }
+    h1 { margin: 0; font-size: 1.12rem; }
+    .sub { color: #98aecb; font-size: 0.84rem; margin-top: 0.15rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    a.btn {
+      text-decoration: none;
+      color: #eef4ff;
+      background: #12243f;
+      border: 1px solid #223b5e;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    a.btn.primary { background: linear-gradient(135deg, #2f8cff, #1665d8); border-color: transparent; }
+    a.btn.accent { background: linear-gradient(135deg, #f58220, #d86516); border-color: transparent; }
+    .player-card {
+      background: #0d1b30;
+      border: 1px solid #223b5e;
+      border-radius: 12px;
+      padding: 0.75rem;
+    }
+    video {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background: #000;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>RepoForge — Live Prototype Walkthrough Demo</h1>
+        <div class="sub">Innodata AI Hackathon • Team Pacers (Sneha A &amp; Sanjeev.V.M) • pallets/click 8.5.1 × Harbor v0.25.x</div>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="./index.html">Open Live Prototype</a>
+        <a class="btn accent" href="./RepoForge_Prototype_Demo_Team_Pacers.mp4" target="_blank">Direct MP4</a>
+        <a class="btn" href="https://github.com/SnehaAnand21/repoforge-innodata" target="_blank">GitHub Repo</a>
+        <a class="btn" href="https://github.com/SnehaAnand21/repoforge-innodata/blob/main/Innodata_Hackathon_Team_Pacers_Deck.pdf" target="_blank">Solution PDF</a>
+      </div>
+    </header>
+    <div class="player-card">
+      <video controls autoplay muted playsinline preload="metadata">
+        <source src="./RepoForge_Prototype_Demo_Team_Pacers.mp4" type="video/mp4" />
+        Your browser does not support HTML5 video. <a href="./RepoForge_Prototype_Demo_Team_Pacers.mp4">Open MP4 directly</a>.
+      </video>
+    </div>
+  </div>
+</body>
+</html>
