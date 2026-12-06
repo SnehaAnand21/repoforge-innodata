@@ -1,0 +1,4 @@
+[
+  "tests/test_outputs.py::test_command_help_json_serializable_with_callables",
+  "tests/test_outputs.py::test_group_to_help_dict_skips_hidden_commands"
+]

@@ -1,0 +1,6 @@
+[
+  "tests/test_outputs.py::test_mutually_exclusive_rejects_both_options",
+  "tests/test_outputs.py::test_mutually_exclusive_ignores_false_negated_flag",
+  "tests/test_outputs.py::test_requires_enforces_companion_option",
+  "tests/test_outputs.py::test_requires_accepts_envvar_source"
+]

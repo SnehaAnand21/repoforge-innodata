@@ -1,0 +1,4 @@
+[
+  "tests/test_outputs.py::test_before_and_after_invoke_hook_ordering_and_stats",
+  "tests/test_outputs.py::test_execution_stats_records_failure_and_skips_after_hooks"
+]

@@ -1,0 +1,122 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..59d96cf 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1738,6 +1738,7 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        allow_prefix_match: bool = False,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+@@ -1771,6 +1772,9 @@ class Group(Command):
+ 
+         self.subcommand_metavar = subcommand_metavar
+         self.chain = chain
++        self.allow_prefix_match = allow_prefix_match
++        self._aliases: dict[str, str] = {}
++        self._command_aliases: dict[str, list[str]] = {}
+         # The result callback that is stored. This can be set or
+         # overridden with the :func:`result_callback` decorator.
+         self._result_callback = result_callback
+@@ -1800,7 +1804,12 @@ class Group(Command):
+         info_dict.update(commands=commands, chain=self.chain)
+         return info_dict
+ 
+-    def add_command(self, cmd: Command, name: str | None = None) -> None:
++    def add_command(
++        self,
++        cmd: Command,
++        name: str | None = None,
++        aliases: cabc.Sequence[str] | None = None,
++    ) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.
+         """
+@@ -1808,7 +1817,16 @@ class Group(Command):
+         if name is None:
+             raise TypeError("Command has no name.")
+         _check_nested_chain(self, name, cmd, register=True)
++        if name in self._aliases:
++            raise ValueError(f"Command name {name!r} conflicts with existing alias.")
+         self.commands[name] = cmd
++        if aliases:
++            registered: list[str] = self._command_aliases.setdefault(name, [])
++            for alias in aliases:
++                if alias in self.commands or alias in self._aliases:
++                    raise ValueError(f"Alias {alias!r} is already registered.")
++                self._aliases[alias] = name
++                registered.append(alias)
+ 
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+@@ -1849,9 +1867,11 @@ class Group(Command):
+         if self.command_class and kwargs.get("cls") is None:
+             kwargs["cls"] = self.command_class
+ 
++        aliases = kwargs.pop("aliases", None)
++
+         def decorator(f: t.Callable[..., t.Any]) -> Command:
+             cmd: Command = command(*args, **kwargs)(f)
+-            self.add_command(cmd)
++            self.add_command(cmd, aliases=aliases)
+             return cmd
+ 
+         if func is not None:
+@@ -1901,9 +1921,11 @@ class Group(Command):
+             else:
+                 kwargs["cls"] = self.group_class
+ 
++        aliases = kwargs.pop("aliases", None)
++
+         def decorator(f: t.Callable[..., t.Any]) -> Group:
+             cmd: Group = group(*args, **kwargs)(f)
+-            self.add_command(cmd)
++            self.add_command(cmd, aliases=aliases)
+             return cmd
+ 
+         if func is not None:
+@@ -1997,7 +2019,9 @@ class Group(Command):
+             rows = []
+             for subcommand, cmd in commands:
+                 help = cmd.get_short_help_str(limit)
+-                rows.append((subcommand, help))
++                aliases = self._command_aliases.get(subcommand)
++                label = f"{subcommand} ({', '.join(aliases)})" if aliases else subcommand
++                rows.append((label, help))
+ 
+             if rows:
+                 with formatter.section(_("Commands")):
+@@ -2099,6 +2123,31 @@ class Group(Command):
+             cmd_name = ctx.token_normalize_func(cmd_name)
+             cmd = self.get_command(ctx, cmd_name)
+ 
++        if cmd is None and cmd_name in self._aliases:
++            cmd_name = self._aliases[cmd_name]
++            cmd = self.get_command(ctx, cmd_name)
++
++        if cmd is None and self.allow_prefix_match and not _split_opt(cmd_name)[0]:
++            matches: dict[str, Command] = {}
++            for candidate in self.list_commands(ctx):
++                if candidate.startswith(cmd_name):
++                    c_obj = self.get_command(ctx, candidate)
++                    if c_obj is not None:
++                        matches[candidate] = c_obj
++            for alias_key, canonical in self._aliases.items():
++                if alias_key.startswith(cmd_name):
++                    c_obj = self.get_command(ctx, canonical)
++                    if c_obj is not None:
++                        matches[canonical] = c_obj
++            if len(matches) == 1:
++                cmd_name, cmd = next(iter(matches.items()))
++            elif len(matches) > 1:
++                joined = ", ".join(sorted(matches))
++                raise UsageError(
++                    f"Ambiguous command {cmd_name!r}; matches: {joined}.",
++                    ctx=ctx,
++                )
++
+         # If we don't find the command we want to show an error message
+         # to the user that it was not provided.  However, there is
+         # something else we should do: if the first argument looks like

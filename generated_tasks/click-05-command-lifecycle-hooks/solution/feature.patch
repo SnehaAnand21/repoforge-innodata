@@ -1,0 +1,77 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8ca5ebb 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -409,6 +409,7 @@ class Context:
+         #: figure out which ones.  If you require this knowledge you
+         #: should use a :func:`result_callback`.
+         self.invoked_subcommand = None
++        self.execution_stats: dict[str, t.Any] | None = None
+ 
+         if terminal_width is None and parent is not None:
+             terminal_width = parent.terminal_width
+@@ -1076,6 +1077,8 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self._before_invoke_hooks: list[t.Callable[[Context], t.Any]] = []
++        self._after_invoke_hooks: list[t.Callable[[Context, t.Any], t.Any]] = []
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1088,6 +1091,20 @@ class Command:
+             "deprecated": self.deprecated,
+         }
+ 
++    def before_invoke(
++        self, func: t.Callable[[Context], t.Any]
++    ) -> t.Callable[[Context], t.Any]:
++        """Register a hook invoked right before the command callback."""
++        self._before_invoke_hooks.append(func)
++        return func
++
++    def after_invoke(
++        self, func: t.Callable[[Context, t.Any], t.Any]
++    ) -> t.Callable[[Context, t.Any], t.Any]:
++        """Register a hook invoked after the command callback succeeds."""
++        self._after_invoke_hooks.append(func)
++        return func
++
+     def __repr__(self) -> str:
+         return f"<{self.__class__.__name__} {self.name}>"
+ 
+@@ -1410,8 +1427,32 @@ class Command:
+             )
+             echo(style(message, fg="red"), err=True)
+ 
+-        if self.callback is not None:
+-            return ctx.invoke(self.callback, **ctx.params)
++        import time
++
++        for hook in self._before_invoke_hooks:
++            hook(ctx)
++
++        start = time.perf_counter()
++        result: t.Any = None
++        try:
++            if self.callback is not None:
++                result = ctx.invoke(self.callback, **ctx.params)
++        except BaseException:
++            ctx.execution_stats = {
++                "command": self.name,
++                "duration_ms": round((time.perf_counter() - start) * 1000.0, 3),
++                "succeeded": False,
++            }
++            raise
++
++        ctx.execution_stats = {
++            "command": self.name,
++            "duration_ms": round((time.perf_counter() - start) * 1000.0, 3),
++            "succeeded": True,
++        }
++        for hook in self._after_invoke_hooks:
++            hook(ctx, result)
++        return result
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+         """Return a list of completions for the incomplete value. Looks

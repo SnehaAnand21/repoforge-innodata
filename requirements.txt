@@ -1,0 +1,8 @@
+pytest>=8.0
+# Optional for Harbor containerized evaluation (run in Docker-enabled environment):
+# harbor==0.25.*
+# Optional for regenerating presentation decks:
+# python-pptx>=1.0
+# reportlab>=4.0
+# matplotlib>=3.8
+# pillow>=10.0

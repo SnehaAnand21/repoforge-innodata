@@ -1,0 +1,97 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..fc96a59 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -529,7 +529,27 @@ class Context:
+         )
+         return self._protected_args
+ 
+-    def to_info_dict(self) -> dict[str, t.Any]:
++    @classmethod
++    def _redact_command_info(
++        cls, info: dict[str, t.Any], cmd: Command, ctx: Context
++    ) -> None:
++        redacted_names = {
++            p.name
++            for p in cmd.get_params(ctx)
++            if p.name is not None and getattr(p, "redact", False)
++        }
++        for param_info in info.get("params", []):
++            if param_info.get("name") in redacted_names and param_info.get("default") is not None:
++                param_info["default"] = "***"
++        if isinstance(cmd, Group) and "commands" in info:
++            for sub_name, sub_info in info["commands"].items():
++                sub_cmd = cmd.get_command(ctx, sub_name)
++                if sub_cmd is not None:
++                    sub_ctx = ctx._make_sub_context(sub_cmd)
++                    with sub_ctx.scope(cleanup=False):
++                        cls._redact_command_info(sub_info, sub_cmd, sub_ctx)
++
++    def to_info_dict(self, redact_secrets: bool = False) -> dict[str, t.Any]:
+         """Gather information that could be useful for a tool generating
+         user-facing documentation. This traverses the entire CLI
+         structure.
+@@ -541,8 +561,11 @@ class Context:
+ 
+         .. versionadded:: 8.0
+         """
++        command_info = self.command.to_info_dict(self)
++        if redact_secrets:
++            self._redact_command_info(command_info, self.command, self)
+         return {
+-            "command": self.command.to_info_dict(self),
++            "command": command_info,
+             "info_name": self.info_name,
+             "allow_extra_args": self.allow_extra_args,
+             "allow_interspersed_args": self.allow_interspersed_args,
+@@ -2352,6 +2375,7 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        redact: bool = False,
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2382,6 +2406,7 @@ class Parameter(ABC):
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        self.redact = redact
+ 
+         if help:
+             help = inspect.cleandoc(help)
+@@ -2659,7 +2684,17 @@ class Parameter(ABC):
+             if self.multiple or self.nargs == -1:
+                 value = ()
+         else:
+-            value = self.type_cast_value(ctx, value)
++            try:
++                value = self.type_cast_value(ctx, value)
++            except BadParameter as exc:
++                src = ctx.get_parameter_source(self.name) if self.name else None
++                if self.redact and src != ParameterSource.PROMPT:
++                    items = value if isinstance(value, (list, tuple)) else (value,)
++                    for item in items:
++                        raw = str(item)
++                        if raw:
++                            exc.message = exc.message.replace(repr(item), "'***'").replace(raw, "***")
++                raise
+ 
+         if self.required and self.value_is_missing(value):
+             raise MissingParameter(ctx=ctx, param=self)
+@@ -2999,6 +3034,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        redact: bool | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3007,6 +3043,7 @@ class Option(Parameter):
+             multiple=multiple,
+             deprecated=deprecated,
+             help=help,
++            redact=bool(hide_input and not prompt) if redact is None else redact,
+             **attrs,
+         )
+ 

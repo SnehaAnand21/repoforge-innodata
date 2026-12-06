@@ -1,0 +1,5 @@
+[
+  "tests/test_outputs.py::test_bad_parameter_redacts_secret_value",
+  "tests/test_outputs.py::test_hide_input_enables_redaction_unless_overridden",
+  "tests/test_outputs.py::test_context_to_info_dict_redact_secrets_nested_group"
+]

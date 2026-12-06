@@ -1,0 +1,211 @@
+[
+  {
+    "task_id": "click-01-option-mutex-requires",
+    "task_dir": "C:\\Users\\user\\Downloads\\Innodata\\generated_tasks\\click-01-option-mutex-requires",
+    "harbor_cli_available": false,
+    "docker_available": false,
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "nop_feature_passed": 0,
+    "nop_feature_total": 4,
+    "nop_regression_passed": true,
+    "oracle_feature_passed": 4,
+    "oracle_feature_total": 4,
+    "oracle_regression_passed": true,
+    "mutants_killed": 3,
+    "mutants_total": 3,
+    "mutations": [
+      {
+        "mutant_id": "M1",
+        "description": "Allow default options to trigger mutex conflict",
+        "killed": true,
+        "detail": "Feature tests passed under mutant: 3/4"
+      },
+      {
+        "mutant_id": "M2",
+        "description": "Return UsageError instead of raising",
+        "killed": true,
+        "detail": "Feature tests passed under mutant: 3/4"
+      },
+      {
+        "mutant_id": "M3",
+        "description": "Disable requires dependency check",
+        "killed": true,
+        "detail": "Feature tests passed under mutant: 3/4"
+      }
+    ],
+    "harbor_nop_reward": null,
+    "harbor_oracle_reward": null,
+    "notes": [
+      "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 15.98s",
+      "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 16.25s",
+      "Docker/Harbor CLI not installed on this host; ran local clean-clone pytest matrix + AST mutation testing."
+    ]
+  },
+  {
+    "task_id": "click-02-group-aliases-prefix",
+    "task_dir": "C:\\Users\\user\\Downloads\\Innodata\\generated_tasks\\click-02-group-aliases-prefix",
+    "harbor_cli_available": false,
+    "docker_available": false,
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "nop_feature_passed": 0,
+    "nop_feature_total": 3,
+    "nop_regression_passed": true,
+    "oracle_feature_passed": 3,
+    "oracle_feature_total": 3,
+    "oracle_regression_passed": true,
+    "mutants_killed": 3,
+    "mutants_total": 3,
+    "mutations": [
+      {
+        "mutant_id": "M1",
+        "description": "Return UsageError instead of raising",
+        "killed": true,
+        "detail": "Feature tests passed under mutant: 2/3"
+      },
+      {
+        "mutant_id": "M2",
+        "description": "Break unique prefix match condition",
+        "killed": true,
+        "detail": "Feature tests passed under mutant: 2/3"
+      },
+      {
+        "mutant_id": "M3",
+        "description": "Disable ambiguity error check",
+        "killed": true,
+        "detail": "Feature tests passed under mutant: 2/3"
+      }
+    ],
+    "harbor_nop_reward": null,
+    "harbor_oracle_reward": null,
+    "notes": [
+      "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 16.33s",
+      "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 18.38s",
+      "Docker/Harbor CLI not installed on this host; ran local clean-clone pytest matrix + AST mutation testing."
+    ]
+  },
+  {
+    "task_id": "click-03-command-help-json",
+    "task_dir": "C:\\Users\\user\\Downloads\\Innodata\\generated_tasks\\click-03-command-help-json",
+    "harbor_cli_available": false,
+    "docker_available": false,
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "nop_feature_passed": 0,
+    "nop_feature_total": 2,
+    "nop_regression_passed": true,
+    "oracle_feature_passed": 2,
+    "oracle_feature_total": 2,
+    "oracle_regression_passed": true,
+    "mutants_killed": 2,
+    "mutants_total": 2,
+    "mutations": [
+      {
+        "mutant_id": "M1",
+        "description": "Include hidden commands in JSON schema",
+        "killed": true,
+        "detail": "Feature tests passed under mutant: 1/2"
+      },
+      {
+        "mutant_id": "M2",
+        "description": "Omit usage string in JSON help schema",
+        "killed": true,
+        "detail": "Feature tests passed under mutant: 0/2"
+      }
+    ],
+    "harbor_nop_reward": null,
+    "harbor_oracle_reward": null,
+    "notes": [
+      "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 20.88s",
+      "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 18.98s",
+      "Docker/Harbor CLI not installed on this host; ran local clean-clone pytest matrix + AST mutation testing."
+    ]
+  },
+  {
+    "task_id": "click-04-param-secret-redaction",
+    "task_dir": "C:\\Users\\user\\Downloads\\Innodata\\generated_tasks\\click-04-param-secret-redaction",
+    "harbor_cli_available": false,
+    "docker_available": false,
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "nop_feature_passed": 0,
+    "nop_feature_total": 3,
+    "nop_regression_passed": true,
+    "oracle_feature_passed": 3,
+    "oracle_feature_total": 3,
+    "oracle_regression_passed": true,
+    "mutants_killed": 3,
+    "mutants_total": 3,
+    "mutations": [
+      {
+        "mutant_id": "M1",
+        "description": "Disable secret redaction in BadParameter",
+        "killed": true,
+        "detail": "Feature tests passed under mutant: 1/3"
+      },
+      {
+        "mutant_id": "M2",
+        "description": "Disable hide_input auto-redaction",
+        "killed": true,
+        "detail": "Feature tests passed under mutant: 0/3"
+      },
+      {
+        "mutant_id": "M3",
+        "description": "Disable redact_secrets masking in to_info_dict",
+        "killed": true,
+        "detail": "Feature tests passed under mutant: 2/3"
+      }
+    ],
+    "harbor_nop_reward": null,
+    "harbor_oracle_reward": null,
+    "notes": [
+      "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 17.70s",
+      "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 17.75s",
+      "Docker/Harbor CLI not installed on this host; ran local clean-clone pytest matrix + AST mutation testing."
+    ]
+  },
+  {
+    "task_id": "click-05-command-lifecycle-hooks",
+    "task_dir": "C:\\Users\\user\\Downloads\\Innodata\\generated_tasks\\click-05-command-lifecycle-hooks",
+    "harbor_cli_available": false,
+    "docker_available": false,
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "nop_feature_passed": 0,
+    "nop_feature_total": 2,
+    "nop_regression_passed": true,
+    "oracle_feature_passed": 2,
+    "oracle_feature_total": 2,
+    "oracle_regression_passed": true,
+    "mutants_killed": 3,
+    "mutants_total": 3,
+    "mutations": [
+      {
+        "mutant_id": "M1",
+        "description": "Skip before_invoke hooks",
+        "killed": true,
+        "detail": "Feature tests passed under mutant: 1/2"
+      },
+      {
+        "mutant_id": "M2",
+        "description": "Skip after_invoke hooks",
+        "killed": true,
+        "detail": "Feature tests passed under mutant: 1/2"
+      },
+      {
+        "mutant_id": "M3",
+        "description": "Report succeeded=True on command failure",
+        "killed": true,
+        "detail": "Feature tests passed under mutant: 1/2"
+      }
+    ],
+    "harbor_nop_reward": null,
+    "harbor_oracle_reward": null,
+    "notes": [
+      "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 17.76s",
+      "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 16.60s",
+      "Docker/Harbor CLI not installed on this host; ran local clean-clone pytest matrix + AST mutation testing."
+    ]
+  }
+]

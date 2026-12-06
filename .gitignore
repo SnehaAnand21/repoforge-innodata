@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.click_editable/
+.repoforge_tmp/
+repos/
+.pytest_cache/
+harbor_out/
+*.log

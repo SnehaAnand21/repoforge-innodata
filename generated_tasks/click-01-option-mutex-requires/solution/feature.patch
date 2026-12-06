@@ -1,0 +1,82 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..0ef6bed 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1393,10 +1393,59 @@ class Command:
+                 ).format(args=" ".join(map(str, args)))
+             )
+ 
++        if not ctx.resilient_parsing:
++            self._validate_option_constraints(ctx)
++
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    @staticmethod
++    def _normalize_constraint_name(name: str) -> str:
++        return name.lstrip("-").replace("-", "_")
++
++    @staticmethod
++    def _is_param_supplied(ctx: Context, param: Parameter) -> bool:
++        if param.name is None:
++            return False
++        source = ctx.get_parameter_source(param.name)
++        if source is None or source == ParameterSource.DEFAULT:
++            return False
++        value = ctx.params.get(param.name)
++        if isinstance(param, Option) and param.is_bool_flag:
++            return bool(value)
++        return value is not None
++
++    def _validate_option_constraints(self, ctx: Context) -> None:
++        params = self.get_params(ctx)
++        by_name: dict[str, Parameter] = {}
++        for param in params:
++            if param.name is not None:
++                by_name[param.name] = param
++                by_name[self._normalize_constraint_name(param.name)] = param
++        for param in params:
++            if not isinstance(param, Option):
++                continue
++            if not self._is_param_supplied(ctx, param):
++                continue
++            src_label = param.get_error_hint(ctx)
++            for conflict in param.mutually_exclusive:
++                target = by_name.get(self._normalize_constraint_name(conflict))
++                if target is not None and self._is_param_supplied(ctx, target):
++                    tgt_label = target.get_error_hint(ctx)
++                    raise UsageError(
++                        f"Illegal usage: {src_label} is mutually exclusive with {tgt_label}.",
++                        ctx=ctx,
++                    )
++            for dep in param.requires:
++                target = by_name.get(self._normalize_constraint_name(dep))
++                if target is None or not self._is_param_supplied(ctx, target):
++                    tgt_label = target.get_error_hint(ctx) if target is not None else f"'{dep}'"
++                    raise UsageError(
++                        f"Illegal usage: {src_label} requires {tgt_label}.",
++                        ctx=ctx,
++                    )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2999,6 +3048,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        mutually_exclusive: cabc.Sequence[str] | None = None,
++        requires: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3104,8 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.mutually_exclusive: tuple[str, ...] = tuple(mutually_exclusive or ())
++        self.requires: tuple[str, ...] = tuple(requires or ())
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)

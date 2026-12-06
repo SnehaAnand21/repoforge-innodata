@@ -1,0 +1,77 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..40046d8 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -550,6 +550,10 @@ class Context:
+             "auto_envvar_prefix": self.auto_envvar_prefix,
+         }
+ 
++    def get_help_json(self, indent: int | None = 2) -> str:
++        """Serialize the command's structured help schema as JSON."""
++        return self.command.get_help_json(self, indent=indent)
++
+     def __enter__(self) -> Self:
+         self._depth += 1
+         push_context(self)
+@@ -1088,6 +1092,40 @@ class Command:
+             "deprecated": self.deprecated,
+         }
+ 
++    @classmethod
++    def _json_safe(cls, value: t.Any) -> t.Any:
++        if value is None or isinstance(value, (bool, int, float, str)):
++            return value
++        if isinstance(value, dict):
++            return {str(k): cls._json_safe(v) for k, v in value.items()}
++        if isinstance(value, (list, tuple, set)):
++            return [cls._json_safe(item) for item in value]
++        if callable(value):
++            return getattr(value, "__name__", repr(value))
++        return str(value)
++
++    def to_help_dict(self, ctx: Context) -> dict[str, t.Any]:
++        """Return a JSON-serializable help schema dictionary."""
++        return {
++            "name": self.name,
++            "usage": self.get_usage(ctx),
++            "help": self.help,
++            "short_help": self.get_short_help_str(),
++            "epilog": self.epilog,
++            "hidden": self.hidden,
++            "deprecated": self.deprecated,
++            "params": [
++                self._json_safe(param.to_info_dict())
++                for param in self.get_params(ctx)
++            ],
++        }
++
++    def get_help_json(self, ctx: Context, indent: int | None = 2) -> str:
++        """Return this command's structured help schema as a JSON string."""
++        import json
++
++        return json.dumps(self.to_help_dict(ctx), indent=indent)
++
+     def __repr__(self) -> str:
+         return f"<{self.__class__.__name__} {self.name}>"
+ 
+@@ -1800,6 +1838,20 @@ class Group(Command):
+         info_dict.update(commands=commands, chain=self.chain)
+         return info_dict
+ 
++    def to_help_dict(self, ctx: Context) -> dict[str, t.Any]:
++        help_dict = super().to_help_dict(ctx)
++        commands: dict[str, dict[str, t.Any]] = {}
++        for name in self.list_commands(ctx):
++            command = self.get_command(ctx, name)
++            if command is None or command.hidden:
++                continue
++            sub_ctx = ctx._make_sub_context(command)
++            with sub_ctx.scope(cleanup=False):
++                commands[name] = command.to_help_dict(sub_ctx)
++        help_dict["chain"] = self.chain
++        help_dict["commands"] = commands
++        return help_dict
++
+     def add_command(self, cmd: Command, name: str | None = None) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.
