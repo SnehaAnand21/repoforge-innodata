@@ -231,7 +231,13 @@
   <main>
     <div class="status-bar">
       <span id="statusBanner">Connecting to RepoForge backend...</span>
-      <span id="repoLink"><a href="https://github.com/SnehaAnand21/repoforge-innodata" target="_blank" style="color:#93c5fd;">github.com/SnehaAnand21/repoforge-innodata</a></span>
+      <span id="repoLink">
+        <a href="https://github.com/SnehaAnand21/repoforge-innodata" target="_blank" style="color:#93c5fd;">GitHub Repo</a>
+        &nbsp;•&nbsp;
+        <a href="https://github.com/SnehaAnand21/repoforge-innodata/blob/main/Innodata_Hackathon_Team_Pacers_Deck.pdf" target="_blank" style="color:#fdba74;">Solution PDF</a>
+        &nbsp;•&nbsp;
+        <a href="https://github.com/SnehaAnand21/repoforge-innodata/blob/main/Innodata_Hackathon_Team_Pacers_Deck.pptx" target="_blank" style="color:#fdba74;">PPTX Deck</a>
+      </span>
     </div>
 
     <section class="kpis">
@@ -356,6 +362,8 @@
     let currentTask = null;
     let currentTab = 'instruction';
     let currentTaskId = null;
+    let staticMode = false;
+    let staticData = null;
 
     function showSection(name, btn) {
       ['overview', 'matrix', 'ast'].forEach(s => {
@@ -391,8 +399,12 @@
       document.getElementById('btnRunLive').disabled = false;
       document.getElementById('liveDemoPanel').classList.add('hidden');
 
-      const res = await fetch('/api/task/' + encodeURIComponent(taskId));
-      currentTask = await res.json();
+      if (staticMode && staticData) {
+        currentTask = staticData.tasks_detail[taskId];
+      } else {
+        const res = await fetch('/api/task/' + encodeURIComponent(taskId));
+        currentTask = await res.json();
+      }
       renderViewer();
     }
 
@@ -402,29 +414,38 @@
       document.getElementById('statusBanner').textContent = 'Copied Harbor CLI command: ' + cmd;
     }
 
+    function renderLiveDemoResult(data) {
+      document.getElementById('liveDemoPanel').classList.remove('hidden');
+
+      const nopBadge = document.getElementById('liveNopBadge');
+      nopBadge.textContent = `reward=${data.nop.reward} (${data.nop.passed}/${data.nop.total})`;
+      nopBadge.className = 'badge ' + (data.nop.reward === 0 ? 'ok' : 'err');
+      document.getElementById('liveNopOut').textContent = data.nop.log || 'Feature tests failed on unmodified baseline as expected.';
+
+      const oraBadge = document.getElementById('liveOraBadge');
+      oraBadge.textContent = `reward=${data.oracle.reward} (${data.oracle.passed}/${data.oracle.total})`;
+      oraBadge.className = 'badge ' + (data.oracle.reward === 1 ? 'ok' : 'err');
+      const mutantLines = (data.mutations || []).map(
+        m => `${m.mutant_id} [${m.killed ? 'KILLED' : 'SURVIVED'}] ${m.description} (${m.passed}/${m.total})`
+      ).join('\n');
+      document.getElementById('liveOraOut').textContent = `${data.oracle.log}\n\nAST Mutants:\n${mutantLines}`;
+    }
+
     async function runLiveFeature() {
       if (!currentTaskId) return;
       const btn = document.getElementById('btnRunLive');
       btn.disabled = true;
-      document.getElementById('statusBanner').textContent = `Running live nop vs oracle + AST mutants on ${currentTaskId}...`;
+      document.getElementById('statusBanner').textContent = `Running nop vs oracle + AST mutants on ${currentTaskId}...`;
       try {
-        const res = await fetch('/api/run-feature/' + encodeURIComponent(currentTaskId), { method: 'POST' });
-        const data = await res.json();
-        document.getElementById('liveDemoPanel').classList.remove('hidden');
-
-        const nopBadge = document.getElementById('liveNopBadge');
-        nopBadge.textContent = `reward=${data.nop.reward} (${data.nop.passed}/${data.nop.total})`;
-        nopBadge.className = 'badge ' + (data.nop.reward === 0 ? 'ok' : 'err');
-        document.getElementById('liveNopOut').textContent = data.nop.log || 'Feature tests failed on unmodified baseline as expected.';
-
-        const oraBadge = document.getElementById('liveOraBadge');
-        oraBadge.textContent = `reward=${data.oracle.reward} (${data.oracle.passed}/${data.oracle.total})`;
-        oraBadge.className = 'badge ' + (data.oracle.reward === 1 ? 'ok' : 'err');
-        const mutantLines = (data.mutations || []).map(
-          m => `${m.mutant_id} [${m.killed ? 'KILLED' : 'SURVIVED'}] ${m.description} (${m.passed}/${m.total})`
-        ).join('\n');
-        document.getElementById('liveOraOut').textContent = `${data.oracle.log}\n\nAST Mutants:\n${mutantLines}`;
-        document.getElementById('statusBanner').textContent = `Live test completed for ${currentTaskId}.`;
+        if (staticMode && staticData) {
+          renderLiveDemoResult(staticData.live_demos[currentTaskId]);
+          document.getElementById('statusBanner').textContent = `Showing verified snapshot for ${currentTaskId} (run python server.py locally for live execution).`;
+        } else {
+          const res = await fetch('/api/run-feature/' + encodeURIComponent(currentTaskId), { method: 'POST' });
+          const data = await res.json();
+          renderLiveDemoResult(data);
+          document.getElementById('statusBanner').textContent = `Live test completed for ${currentTaskId}.`;
+        }
       } finally {
         btn.disabled = false;
       }
@@ -498,11 +519,27 @@
     }
 
     async function loadStatus() {
-      const res = await fetch('/api/status');
-      renderStatus(await res.json());
+      try {
+        const res = await fetch('/api/status');
+        if (!res.ok) throw new Error('No live API');
+        staticMode = false;
+        renderStatus(await res.json());
+      } catch (_err) {
+        const res = await fetch('./prototype_data.json');
+        staticData = await res.json();
+        staticMode = true;
+        renderStatus(staticData.status);
+        document.getElementById('statusBanner').textContent =
+          'Static Prototype Mode (GitHub Pages) — run `python server.py` locally for live generation.';
+      }
     }
 
     async function triggerGenerate() {
+      if (staticMode) {
+        document.getElementById('statusBanner').textContent =
+          'Static GitHub Pages preview: clone repo & run `python server.py` locally to trigger live generation.';
+        return;
+      }
       const btn = document.getElementById('btnGenerate');
       btn.disabled = true;
       document.getElementById('statusBanner').textContent = 'Generating 5 orthogonal Harbor task packages...';
@@ -517,6 +554,11 @@
     }
 
     async function triggerValidate() {
+      if (staticMode) {
+        document.getElementById('statusBanner').textContent =
+          'Static GitHub Pages preview: clone repo & run `python server.py` locally for live validation.';
+        return;
+      }
       const btn = document.getElementById('btnValidate');
       btn.disabled = true;
       document.getElementById('statusBanner').textContent = 'Running full nop, oracle, 2,350-test regression & AST mutation suite (~2 min)...';

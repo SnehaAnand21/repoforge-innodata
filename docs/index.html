@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepoForge — Innodata Coding Task Factory (Team Pacers)</title>
+  <style>
+    :root {
+      --bg: #06101e;
+      --surface: #0d1b30;
+      --surface-2: #12243f;
+      --border: #223b5e;
+      --text: #eef4ff;
+      --muted: #98aecb;
+      --blue: #2f8cff;
+      --orange: #f58220;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #122b4d 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg, var(--blue), var(--orange)) 1;
+      background: rgba(6, 16, 30, 0.94);
+      padding: 0.9rem 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+    .brand { display: flex; flex-direction: column; gap: 0.15rem; }
+    .brand h1 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .pill-tag {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(245, 130, 32, 0.2);
+      border: 1px solid rgba(245, 130, 32, 0.5);
+      color: #fdba74;
+    }
+    .brand span { color: var(--muted); font-size: 0.82rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    button:hover { border-color: var(--blue); transform: translateY(-1px); }
+    button.primary { background: linear-gradient(135deg, var(--blue), #1665d8); border-color: transparent; }
+    button.accent { background: linear-gradient(135deg, var(--orange), #d86516); border-color: transparent; }
+    button.success { background: linear-gradient(135deg, #16a34a, #15803d); border-color: transparent; }
+    button:disabled { opacity: 0.55; cursor: wait; transform: none; }
+
+    nav.subnav {
+      max-width: 1320px;
+      margin: 0.85rem auto 0;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .nav-pill {
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .nav-pill.active { background: var(--blue); border-color: transparent; }
+
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 2.5rem;
+      display: grid;
+      gap: 1.15rem;
+    }
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: rgba(18, 36, 63, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+    }
+    .card h2 { margin: 0 0 0.75rem; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .kpi-label { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-val { font-size: 1.28rem; font-weight: 700; margin-top: 0.2rem; word-break: break-word; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; word-break: break-all; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.1rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+      header { padding: 0.8rem 1rem; }
+      main, nav.subnav { padding-left: 0.9rem; padding-right: 0.9rem; }
+    }
+    .task-list { display: flex; flex-direction: column; gap: 0.55rem; }
+    .task-item {
+      padding: 0.75rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+    .task-item.active { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      background: rgba(47, 140, 255, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(47, 140, 255, 0.35);
+    }
+    .badge.ok { background: rgba(34, 197, 94, 0.16); color: #86efac; border-color: rgba(34, 197, 94, 0.4); }
+    .badge.warn { background: rgba(245, 130, 32, 0.16); color: #fdba74; border-color: rgba(245, 130, 32, 0.45); }
+    .badge.err { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.75rem; }
+    .tab-btn { padding: 0.38rem 0.75rem; font-size: 0.8rem; }
+    .tab-btn.active { background: var(--blue); border-color: transparent; }
+
+    pre {
+      margin: 0;
+      background: #050c17;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      overflow: auto;
+      max-height: 440px;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+    .demo-box {
+      background: #06101d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 560px; }
+    th, td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .hidden { display: none !important; }
+    .cmd-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      background: #050c17;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      margin-top: 0.65rem;
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>
+        RepoForge — Harbor v0.25.x Coding Task Factory
+        <span class="pill-tag">Team Pacers • Sneha A</span>
+      </h1>
+      <span>AST-Guided Benchmark Synthesis &amp; Mutation Validation on pallets/click 8.5.1</span>
+    </div>
+    <div class="actions">
+      <button class="primary" id="btnGenerate" onclick="triggerGenerate()">Generate 5 Tasks</button>
+      <button class="accent" id="btnValidate" onclick="triggerValidate()">Full Validate + Mutate</button>
+      <button onclick="loadStatus()">Refresh</button>
+    </div>
+  </header>
+
+  <nav class="subnav" aria-label="Dashboard sections">
+    <button class="nav-pill active" onclick="showSection('overview', this)">Overview &amp; Packages</button>
+    <button class="nav-pill" onclick="showSection('matrix', this)">Validation &amp; Mutants</button>
+    <button class="nav-pill" onclick="showSection('ast', this)">AST Repo Profiler</button>
+  </nav>
+
+  <main>
+    <div class="status-bar">
+      <span id="statusBanner">Connecting to RepoForge backend...</span>
+      <span id="repoLink">
+        <a href="https://github.com/SnehaAnand21/repoforge-innodata" target="_blank" style="color:#93c5fd;">GitHub Repo</a>
+        &nbsp;•&nbsp;
+        <a href="https://github.com/SnehaAnand21/repoforge-innodata/blob/main/Innodata_Hackathon_Team_Pacers_Deck.pdf" target="_blank" style="color:#fdba74;">Solution PDF</a>
+        &nbsp;•&nbsp;
+        <a href="https://github.com/SnehaAnand21/repoforge-innodata/blob/main/Innodata_Hackathon_Team_Pacers_Deck.pptx" target="_blank" style="color:#fdba74;">PPTX Deck</a>
+      </span>
+    </div>
+
+    <section class="kpis">
+      <div class="card">
+        <div class="kpi-label">Repository &amp; Commit</div>
+        <div class="kpi-val" id="kpiRepo">—</div>
+        <div class="kpi-sub" id="kpiCommit">base_commit: —</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">AST Surface Profiled</div>
+        <div class="kpi-val" id="kpiAst">—</div>
+        <div class="kpi-sub" id="kpiTests">Baseline test files: —</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Harbor v0.25.x Packages</div>
+        <div class="kpi-val" id="kpiCount">0 / 5</div>
+        <div class="kpi-sub" id="kpiEnv">Checking Docker/Harbor...</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Matrix &amp; AST Mutants</div>
+        <div class="kpi-val" id="kpiVal">—</div>
+        <div class="kpi-sub" id="kpiMutants">Mutation kill rate: —</div>
+      </div>
+    </section>
+
+    <div id="sec-overview">
+      <section class="workspace">
+        <div class="card">
+          <h2>5 Orthogonal Tasks</h2>
+          <div class="task-list" id="taskList"></div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span id="selectedTaskHeading">Task Inspector</span>
+            <button class="success" id="btnRunLive" onclick="runLiveFeature()" disabled>Run Live nop vs oracle (~2s)</button>
+          </h2>
+
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('instruction', this)">instruction.md</button>
+            <button class="tab-btn" onclick="switchTab('patch', this)">solution/feature.patch</button>
+            <button class="tab-btn" onclick="switchTab('test_outputs', this)">tests/test_outputs.py</button>
+            <button class="tab-btn" onclick="switchTab('task_toml', this)">task.toml</button>
+            <button class="tab-btn" onclick="switchTab('dockerfile', this)">Dockerfile</button>
+            <button class="tab-btn" onclick="switchTab('test_sh', this)">tests/test.sh</button>
+          </div>
+          <pre id="viewer">Select a task on the left to inspect its Harbor v0.25.x artifacts.</pre>
+
+          <div class="cmd-bar">
+            <span id="harborCmdText">harbor run -p generated_tasks/click-01-option-mutex-requires -a oracle -k 1 -o out --no-delete -y</span>
+            <button onclick="copyHarborCmd()">Copy Harbor Cmd</button>
+          </div>
+
+          <div id="liveDemoPanel" class="demo-grid hidden">
+            <div class="demo-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong>Baseline (nop) Check</strong>
+                <span id="liveNopBadge" class="badge warn">—</span>
+              </div>
+              <pre id="liveNopOut" style="margin-top:0.5rem;max-height:180px;"></pre>
+            </div>
+            <div class="demo-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong>Oracle Patch Check + Mutants</strong>
+                <span id="liveOraBadge" class="badge ok">—</span>
+              </div>
+              <pre id="liveOraOut" style="margin-top:0.5rem;max-height:180px;"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="sec-matrix" class="hidden">
+      <section class="card">
+        <h2>Validation Matrix &amp; AST Mutation Evidence</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Task ID</th>
+                <th>nop Reward</th>
+                <th>oracle Reward</th>
+                <th>Feature Tests</th>
+                <th>2,350 Regression</th>
+                <th>Mutants Killed</th>
+                <th>Injected AST Faults Verified</th>
+              </tr>
+            </thead>
+            <tbody id="valTableBody">
+              <tr><td colspan="7" style="color:var(--muted);">Loading validation report...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div id="sec-ast" class="hidden">
+      <section class="card">
+        <h2>pallets/click 8.5.1 AST Module Breakdown &amp; Anti-Duplication Guard</h2>
+        <p style="margin-top:0;color:var(--muted);font-size:0.86rem;">
+          RepoForge indexes all source ASTs prior to planning. Upstream symbols (e.g., <code>deprecated</code>) are detected and blocked from duplicate generation.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Module Path</th>
+                <th>Lines</th>
+                <th>Classes (Methods)</th>
+                <th>Top-Level Functions</th>
+              </tr>
+            </thead>
+            <tbody id="astTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let currentTask = null;
+    let currentTab = 'instruction';
+    let currentTaskId = null;
+    let staticMode = false;
+    let staticData = null;
+
+    function showSection(name, btn) {
+      ['overview', 'matrix', 'ast'].forEach(s => {
+        document.getElementById('sec-' + s).classList.toggle('hidden', s !== name);
+      });
+      document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function switchTab(tab, btn) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderViewer();
+    }
+
+    function renderViewer() {
+      const el = document.getElementById('viewer');
+      if (!currentTask) {
+        el.textContent = 'Select a task on the left to inspect its Harbor v0.25.x artifacts.';
+        return;
+      }
+      el.textContent = currentTask[currentTab] || '(empty)';
+    }
+
+    async function selectTask(taskId) {
+      currentTaskId = taskId;
+      document.querySelectorAll('.task-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.taskId === taskId);
+      });
+      document.getElementById('selectedTaskHeading').textContent = taskId;
+      document.getElementById('harborCmdText').textContent = `harbor run -p generated_tasks/${taskId} -a oracle -k 1 -o harbor_out --no-delete -y`;
+      document.getElementById('btnRunLive').disabled = false;
+      document.getElementById('liveDemoPanel').classList.add('hidden');
+
+      if (staticMode && staticData) {
+        currentTask = staticData.tasks_detail[taskId];
+      } else {
+        const res = await fetch('/api/task/' + encodeURIComponent(taskId));
+        currentTask = await res.json();
+      }
+      renderViewer();
+    }
+
+    function copyHarborCmd() {
+      const cmd = document.getElementById('harborCmdText').textContent;
+      navigator.clipboard?.writeText(cmd);
+      document.getElementById('statusBanner').textContent = 'Copied Harbor CLI command: ' + cmd;
+    }
+
+    function renderLiveDemoResult(data) {
+      document.getElementById('liveDemoPanel').classList.remove('hidden');
+
+      const nopBadge = document.getElementById('liveNopBadge');
+      nopBadge.textContent = `reward=${data.nop.reward} (${data.nop.passed}/${data.nop.total})`;
+      nopBadge.className = 'badge ' + (data.nop.reward === 0 ? 'ok' : 'err');
+      document.getElementById('liveNopOut').textContent = data.nop.log || 'Feature tests failed on unmodified baseline as expected.';
+
+      const oraBadge = document.getElementById('liveOraBadge');
+      oraBadge.textContent = `reward=${data.oracle.reward} (${data.oracle.passed}/${data.oracle.total})`;
+      oraBadge.className = 'badge ' + (data.oracle.reward === 1 ? 'ok' : 'err');
+      const mutantLines = (data.mutations || []).map(
+        m => `${m.mutant_id} [${m.killed ? 'KILLED' : 'SURVIVED'}] ${m.description} (${m.passed}/${m.total})`
+      ).join('\n');
+      document.getElementById('liveOraOut').textContent = `${data.oracle.log}\n\nAST Mutants:\n${mutantLines}`;
+    }
+
+    async function runLiveFeature() {
+      if (!currentTaskId) return;
+      const btn = document.getElementById('btnRunLive');
+      btn.disabled = true;
+      document.getElementById('statusBanner').textContent = `Running nop vs oracle + AST mutants on ${currentTaskId}...`;
+      try {
+        if (staticMode && staticData) {
+          renderLiveDemoResult(staticData.live_demos[currentTaskId]);
+          document.getElementById('statusBanner').textContent = `Showing verified snapshot for ${currentTaskId} (run python server.py locally for live execution).`;
+        } else {
+          const res = await fetch('/api/run-feature/' + encodeURIComponent(currentTaskId), { method: 'POST' });
+          const data = await res.json();
+          renderLiveDemoResult(data);
+          document.getElementById('statusBanner').textContent = `Live test completed for ${currentTaskId}.`;
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderStatus(data) {
+      const repo = data.repo || {};
+      document.getElementById('kpiRepo').textContent = `${repo.repo_name || 'N/A'} (${repo.tag_or_branch || '?'})`;
+      document.getElementById('kpiCommit').textContent = 'base_commit: ' + (repo.base_commit || '—');
+      document.getElementById('kpiAst').textContent = `${repo.module_count || 0} modules • ${repo.class_count || 0} classes`;
+      document.getElementById('kpiTests').textContent = `${repo.method_count || 0} methods • ${repo.test_file_count || 0} test files`;
+      document.getElementById('kpiCount').textContent = `${(data.tasks || []).length} / 5`;
+      document.getElementById('kpiEnv').textContent = `Harbor: ${data.harbor_available ? 'Installed' : 'Via GitHub CI'} • Docker: ${data.docker_available ? 'Running' : 'Via GitHub CI'}`;
+
+      const val = data.validation || [];
+      const valById = Object.fromEntries(val.map(v => [v.task_id, v]));
+      const passedOracle = val.filter(v => v.nop_reward === 0 && v.oracle_reward === 1).length;
+      const totalKilled = val.reduce((acc, v) => acc + (v.mutants_killed || 0), 0);
+      const totalMutants = val.reduce((acc, v) => acc + (v.mutants_total || 0), 0);
+      document.getElementById('kpiVal').textContent = val.length ? `${passedOracle}/${val.length} Matrix Pass` : 'Pending';
+      document.getElementById('kpiMutants').textContent = totalMutants ? `AST Mutants Killed: ${totalKilled}/${totalMutants}` : 'Mutation kill rate: —';
+
+      const tbody = document.getElementById('valTableBody');
+      if (!val.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">No validation report found yet.</td></tr>';
+      } else {
+        tbody.innerHTML = val.map(v => {
+          const muts = (v.mutations || []).map(m => `<div><span class="badge ${m.killed ? 'ok' : 'err'}">${m.mutant_id} ${m.killed ? 'KILLED' : 'SURVIVED'}</span> ${m.description}</div>`).join('');
+          return `
+            <tr>
+              <td><code>${v.task_id}</code></td>
+              <td><span class="badge ${v.nop_reward === 0 ? 'ok' : 'err'}">${v.nop_reward}</span></td>
+              <td><span class="badge ${v.oracle_reward === 1 ? 'ok' : 'err'}">${v.oracle_reward}</span></td>
+              <td>${v.nop_feature_passed}/${v.nop_feature_total} → ${v.oracle_feature_passed}/${v.oracle_feature_total}</td>
+              <td><span class="badge ${v.nop_regression_passed && v.oracle_regression_passed ? 'ok' : 'err'}">${v.nop_regression_passed && v.oracle_regression_passed ? 'PASS' : 'FAIL'}</span></td>
+              <td><strong>${v.mutants_killed}/${v.mutants_total}</strong></td>
+              <td>${muts}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const astBody = document.getElementById('astTableBody');
+      astBody.innerHTML = (repo.modules || []).map(m => {
+        const clsList = Object.entries(m.classes || {}).map(([c, n]) => `${c} (${n})`).join(', ') || '—';
+        return `<tr><td><code>${m.rel_path}</code></td><td>${m.line_count}</td><td>${clsList}</td><td>${m.functions}</td></tr>`;
+      }).join('');
+
+      const listEl = document.getElementById('taskList');
+      listEl.innerHTML = (data.tasks || []).map(t => {
+        const v = valById[t.task_id];
+        const statusBadge = v
+          ? `<span class="badge ok">nop=${v.nop_reward} • oracle=${v.oracle_reward} • ${v.mutants_killed}/${v.mutants_total} mutants</span>`
+          : `<span class="badge warn">Not validated</span>`;
+        return `
+          <button class="task-item" data-task-id="${t.task_id}" onclick="selectTask('${t.task_id}')">
+            <div style="font-weight:700;font-size:0.88rem;">${t.task_id}</div>
+            <div class="badges">
+              <span class="badge">${t.fail_to_pass_count} new tests</span>
+              <span class="badge">${t.pass_to_pass_count} reg files</span>
+              ${statusBadge}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      if (!currentTask && data.tasks && data.tasks.length) {
+        selectTask(data.tasks[0].task_id);
+      }
+      document.getElementById('statusBanner').textContent = 'Ready — all RepoForge endpoints online.';
+    }
+
+    async function loadStatus() {
+      try {
+        const res = await fetch('/api/status');
+        if (!res.ok) throw new Error('No live API');
+        staticMode = false;
+        renderStatus(await res.json());
+      } catch (_err) {
+        const res = await fetch('./prototype_data.json');
+        staticData = await res.json();
+        staticMode = true;
+        renderStatus(staticData.status);
+        document.getElementById('statusBanner').textContent =
+          'Static Prototype Mode (GitHub Pages) — run `python server.py` locally for live generation.';
+      }
+    }
+
+    async function triggerGenerate() {
+      if (staticMode) {
+        document.getElementById('statusBanner').textContent =
+          'Static GitHub Pages preview: clone repo & run `python server.py` locally to trigger live generation.';
+        return;
+      }
+      const btn = document.getElementById('btnGenerate');
+      btn.disabled = true;
+      document.getElementById('statusBanner').textContent = 'Generating 5 orthogonal Harbor task packages...';
+      try {
+        const res = await fetch('/api/generate', { method: 'POST' });
+        const data = await res.json();
+        renderStatus(data.status);
+        if (data.status.tasks.length) await selectTask(data.status.tasks[0].task_id);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function triggerValidate() {
+      if (staticMode) {
+        document.getElementById('statusBanner').textContent =
+          'Static GitHub Pages preview: clone repo & run `python server.py` locally for live validation.';
+        return;
+      }
+      const btn = document.getElementById('btnValidate');
+      btn.disabled = true;
+      document.getElementById('statusBanner').textContent = 'Running full nop, oracle, 2,350-test regression & AST mutation suite (~2 min)...';
+      try {
+        const res = await fetch('/api/validate', { method: 'POST' });
+        const data = await res.json();
+        renderStatus(data.status);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    loadStatus();
+  </script>
+</body>
+</html>

@@ -1,10 +1,16 @@
 # RepoForge — Automated Coding Task Factory (Innodata AI Hackathon)
 
 **Team:** Pacers  
-**Team Leader:** Sneha A  
+**Team Leader:** Sneha A | **Team Member:** Sanjeev.V.M  
 **Challenge:** Track 1 — Coding Task Factory  
 **Target Repository:** `pallets/click` (`8.5.1`, `base_commit`: `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`)  
 **Benchmark Interface:** Harbor `v0.25.x` (`harbor==0.25.*`)
+
+### Quick Links (Prototype & Solution Decks)
+- **Working Responsive Prototype (GitHub Pages):** https://snehaanand21.github.io/repoforge-innodata/ *(or run `python server.py` locally at `http://127.0.0.1:8080`)*
+- **Solution Deck (PDF):** [Innodata_Hackathon_Team_Pacers_Deck.pdf](https://github.com/SnehaAnand21/repoforge-innodata/blob/main/Innodata_Hackathon_Team_Pacers_Deck.pdf)
+- **Solution Deck (Editable PPTX):** [Innodata_Hackathon_Team_Pacers_Deck.pptx](https://github.com/SnehaAnand21/repoforge-innodata/blob/main/Innodata_Hackathon_Team_Pacers_Deck.pptx)
+- **Validation & Mutation Evidence:** [reports/validation_report.md](https://github.com/SnehaAnand21/repoforge-innodata/blob/main/reports/validation_report.md)
 
 ---
 

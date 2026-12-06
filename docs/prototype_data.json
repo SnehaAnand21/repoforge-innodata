@@ -1,0 +1,980 @@
+{
+  "status": {
+    "repo": {
+      "repo_name": "pallets/click",
+      "repo_path": "C:\\Users\\user\\Downloads\\Innodata\\repos\\click",
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "is_clean": true,
+      "tag_or_branch": "8.5.1",
+      "module_count": 17,
+      "class_count": 81,
+      "method_count": 387,
+      "function_count": 152,
+      "test_file_count": 43,
+      "test_files": [
+        "tests/test_abort_interrupt.py",
+        "tests/test_arguments.py",
+        "tests/test_basic.py",
+        "tests/test_chain.py",
+        "tests/test_command_decorators.py",
+        "tests/test_commands.py",
+        "tests/test_compat.py",
+        "tests/test_context.py",
+        "tests/test_custom_classes.py",
+        "tests/test_defaults.py",
+        "tests/test_deprecations.py",
+        "tests/test_exceptions/test_FileError.py",
+        "tests/test_formatting.py",
+        "tests/test_imports.py",
+        "tests/test_info_dict.py",
+        "tests/test_normalization.py",
+        "tests/test_options.py",
+        "tests/test_parser.py",
+        "tests/test_shell_completion.py",
+        "tests/test_stream_lifecycle.py",
+        "tests/test_termui.py",
+        "tests/test_testing.py",
+        "tests/test_types/test_Choice.py",
+        "tests/test_types/test_convert_type.py",
+        "tests/test_types/test_File.py",
+        "tests/test_types/test_FloatRange.py",
+        "tests/test_types/test_FuncParamType.py",
+        "tests/test_types/test_IntRange.py",
+        "tests/test_types/test_ParamType.py",
+        "tests/test_types/test_Path.py",
+        "tests/test_utils/test__detect_program_name.py",
+        "tests/test_utils/test__expand_args.py",
+        "tests/test_utils/test_confirm.py",
+        "tests/test_utils/test_echo.py",
+        "tests/test_utils/test_echo_via_pager.py",
+        "tests/test_utils/test_format_filename.py",
+        "tests/test_utils/test_KeepOpenFile.py",
+        "tests/test_utils/test_LazyFile.py",
+        "tests/test_utils/test_make_default_short_help.py",
+        "tests/test_utils/test_open_file.py",
+        "tests/test_utils/test_prompt.py",
+        "tests/test_utils/test_sentinel.py",
+        "tests/test_utils/test_style.py"
+      ],
+      "modules": [
+        {
+          "rel_path": "src/click/__init__.py",
+          "line_count": 144,
+          "classes": {},
+          "functions": 1
+        },
+        {
+          "rel_path": "src/click/_compat.py",
+          "line_count": 590,
+          "classes": {
+            "_NonClosingTextIOWrapper": 3,
+            "_FixupStream": 6,
+            "_AtomicFile": 7
+          },
+          "functions": 27
+        },
+        {
+          "rel_path": "src/click/_termui_impl.py",
+          "line_count": 970,
+          "classes": {
+            "ProgressBar": 19,
+            "_PagerWriter": 6,
+            "Editor": 6
+          },
+          "functions": 9
+        },
+        {
+          "rel_path": "src/click/_textwrap.py",
+          "line_count": 188,
+          "classes": {
+            "TextWrapper": 4
+          },
+          "functions": 1
+        },
+        {
+          "rel_path": "src/click/_utils.py",
+          "line_count": 45,
+          "classes": {
+            "Sentinel": 4
+          },
+          "functions": 0
+        },
+        {
+          "rel_path": "src/click/_winconsole.py",
+          "line_count": 292,
+          "classes": {
+            "_WindowsConsoleRawIOBase": 2,
+            "_WindowsConsoleReader": 2,
+            "_WindowsConsoleWriter": 3,
+            "ConsoleStream": 7
+          },
+          "functions": 5
+        },
+        {
+          "rel_path": "src/click/core.py",
+          "line_count": 3825,
+          "classes": {
+            "ParameterSource": 0,
+            "Context": 32,
+            "Command": 26,
+            "_FakeSubclassCheck": 2,
+            "_BaseCommand": 0,
+            "Group": 19,
+            "_MultiCommand": 0,
+            "CommandCollection": 4,
+            "Parameter": 22,
+            "Option": 20,
+            "Argument": 8
+          },
+          "functions": 10
+        },
+        {
+          "rel_path": "src/click/decorators.py",
+          "line_count": 625,
+          "classes": {},
+          "functions": 22
+        },
+        {
+          "rel_path": "src/click/exceptions.py",
+          "line_count": 378,
+          "classes": {
+            "ClickException": 4,
+            "UsageError": 2,
+            "BadParameter": 2,
+            "MissingParameter": 3,
+            "NoSuchOption": 2,
+            "NoSuchCommand": 2,
+            "BadOptionUsage": 1,
+            "BadArgumentUsage": 0,
+            "NoArgsIsHelpError": 2,
+            "FileError": 2,
+            "Abort": 0,
+            "Exit": 1
+          },
+          "functions": 2
+        },
+        {
+          "rel_path": "src/click/formatting.py",
+          "line_count": 320,
+          "classes": {
+            "HelpFormatter": 12
+          },
+          "functions": 4
+        },
+        {
+          "rel_path": "src/click/globals.py",
+          "line_count": 67,
+          "classes": {},
+          "functions": 6
+        },
+        {
+          "rel_path": "src/click/parser.py",
+          "line_count": 533,
+          "classes": {
+            "_Option": 3,
+            "_Argument": 2,
+            "_ParsingState": 1,
+            "_OptionParser": 10
+          },
+          "functions": 4
+        },
+        {
+          "rel_path": "src/click/shell_completion.py",
+          "line_count": 796,
+          "classes": {
+            "CompletionItem": 2,
+            "_SourceVarsDict": 0,
+            "ShellComplete": 8,
+            "BashComplete": 4,
+            "ZshComplete": 2,
+            "FishComplete": 2,
+            "PowerShellComplete": 2
+          },
+          "functions": 13
+        },
+        {
+          "rel_path": "src/click/termui.py",
+          "line_count": 1024,
+          "classes": {},
+          "functions": 27
+        },
+        {
+          "rel_path": "src/click/testing.py",
+          "line_count": 796,
+          "classes": {
+            "EchoingStdin": 9,
+            "_FDCapture": 3,
+            "BytesIOCopy": 3,
+            "StreamMixer": 1,
+            "_NamedTextIOWrapper": 5,
+            "Result": 5,
+            "CliRunner": 6
+          },
+          "functions": 2
+        },
+        {
+          "rel_path": "src/click/types.py",
+          "line_count": 1437,
+          "classes": {
+            "ParamTypeInfoDict": 0,
+            "ParamType": 10,
+            "CompositeParamType": 1,
+            "FuncParamType": 3,
+            "UnprocessedParamType": 2,
+            "StringParamType": 2,
+            "Choice": 10,
+            "DateTimeInfoDict": 0,
+            "DateTime": 6,
+            "_NumberParamTypeBase": 1,
+            "_NumberRangeBase": 6,
+            "IntParamType": 1,
+            "IntRange": 1,
+            "FloatParamType": 1,
+            "FloatRange": 2,
+            "BoolParamType": 3,
+            "UUIDParameterType": 2,
+            "FileInfoDict": 0,
+            "File": 5,
+            "PathInfoDict": 0,
+            "Path": 5,
+            "TupleInfoDict": 0,
+            "Tuple": 5,
+            "OptionHelpExtra": 0
+          },
+          "functions": 6
+        },
+        {
+          "rel_path": "src/click/utils.py",
+          "line_count": 676,
+          "classes": {
+            "_LazyFile": 9,
+            "_KeepOpenFile": 6,
+            "_PacifyFlushWrapper": 3
+          },
+          "functions": 13
+        }
+      ]
+    },
+    "harbor_available": false,
+    "docker_available": false,
+    "tasks": [
+      {
+        "task_id": "click-01-option-mutex-requires",
+        "fail_to_pass_count": 4,
+        "pass_to_pass_count": 43
+      },
+      {
+        "task_id": "click-02-group-aliases-prefix",
+        "fail_to_pass_count": 3,
+        "pass_to_pass_count": 43
+      },
+      {
+        "task_id": "click-03-command-help-json",
+        "fail_to_pass_count": 2,
+        "pass_to_pass_count": 43
+      },
+      {
+        "task_id": "click-04-param-secret-redaction",
+        "fail_to_pass_count": 3,
+        "pass_to_pass_count": 43
+      },
+      {
+        "task_id": "click-05-command-lifecycle-hooks",
+        "fail_to_pass_count": 2,
+        "pass_to_pass_count": 43
+      }
+    ],
+    "validation": [
+      {
+        "task_id": "click-01-option-mutex-requires",
+        "task_dir": "C:\\Users\\user\\Downloads\\Innodata\\generated_tasks\\click-01-option-mutex-requires",
+        "harbor_cli_available": false,
+        "docker_available": false,
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "nop_feature_passed": 0,
+        "nop_feature_total": 4,
+        "nop_regression_passed": true,
+        "oracle_feature_passed": 4,
+        "oracle_feature_total": 4,
+        "oracle_regression_passed": true,
+        "mutants_killed": 3,
+        "mutants_total": 3,
+        "mutations": [
+          {
+            "mutant_id": "M1",
+            "description": "Allow default options to trigger mutex conflict",
+            "killed": true,
+            "detail": "Feature tests passed under mutant: 3/4"
+          },
+          {
+            "mutant_id": "M2",
+            "description": "Return UsageError instead of raising",
+            "killed": true,
+            "detail": "Feature tests passed under mutant: 3/4"
+          },
+          {
+            "mutant_id": "M3",
+            "description": "Disable requires dependency check",
+            "killed": true,
+            "detail": "Feature tests passed under mutant: 3/4"
+          }
+        ],
+        "harbor_nop_reward": null,
+        "harbor_oracle_reward": null,
+        "notes": [
+          "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 13.67s",
+          "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.23s",
+          "Docker/Harbor CLI not installed on this host; ran local clean-clone pytest matrix + AST mutation testing."
+        ]
+      },
+      {
+        "task_id": "click-02-group-aliases-prefix",
+        "task_dir": "C:\\Users\\user\\Downloads\\Innodata\\generated_tasks\\click-02-group-aliases-prefix",
+        "harbor_cli_available": false,
+        "docker_available": false,
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "nop_feature_passed": 0,
+        "nop_feature_total": 3,
+        "nop_regression_passed": true,
+        "oracle_feature_passed": 3,
+        "oracle_feature_total": 3,
+        "oracle_regression_passed": true,
+        "mutants_killed": 3,
+        "mutants_total": 3,
+        "mutations": [
+          {
+            "mutant_id": "M1",
+            "description": "Return UsageError instead of raising",
+            "killed": true,
+            "detail": "Feature tests passed under mutant: 2/3"
+          },
+          {
+            "mutant_id": "M2",
+            "description": "Break unique prefix match condition",
+            "killed": true,
+            "detail": "Feature tests passed under mutant: 2/3"
+          },
+          {
+            "mutant_id": "M3",
+            "description": "Disable ambiguity error check",
+            "killed": true,
+            "detail": "Feature tests passed under mutant: 2/3"
+          }
+        ],
+        "harbor_nop_reward": null,
+        "harbor_oracle_reward": null,
+        "notes": [
+          "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 13.80s",
+          "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 21.80s",
+          "Docker/Harbor CLI not installed on this host; ran local clean-clone pytest matrix + AST mutation testing."
+        ]
+      },
+      {
+        "task_id": "click-03-command-help-json",
+        "task_dir": "C:\\Users\\user\\Downloads\\Innodata\\generated_tasks\\click-03-command-help-json",
+        "harbor_cli_available": false,
+        "docker_available": false,
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "nop_feature_passed": 0,
+        "nop_feature_total": 2,
+        "nop_regression_passed": true,
+        "oracle_feature_passed": 2,
+        "oracle_feature_total": 2,
+        "oracle_regression_passed": true,
+        "mutants_killed": 2,
+        "mutants_total": 2,
+        "mutations": [
+          {
+            "mutant_id": "M1",
+            "description": "Include hidden commands in JSON schema",
+            "killed": true,
+            "detail": "Feature tests passed under mutant: 1/2"
+          },
+          {
+            "mutant_id": "M2",
+            "description": "Omit usage string in JSON help schema",
+            "killed": true,
+            "detail": "Feature tests passed under mutant: 0/2"
+          }
+        ],
+        "harbor_nop_reward": null,
+        "harbor_oracle_reward": null,
+        "notes": [
+          "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.51s",
+          "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.49s",
+          "Docker/Harbor CLI not installed on this host; ran local clean-clone pytest matrix + AST mutation testing."
+        ]
+      },
+      {
+        "task_id": "click-04-param-secret-redaction",
+        "task_dir": "C:\\Users\\user\\Downloads\\Innodata\\generated_tasks\\click-04-param-secret-redaction",
+        "harbor_cli_available": false,
+        "docker_available": false,
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "nop_feature_passed": 0,
+        "nop_feature_total": 3,
+        "nop_regression_passed": true,
+        "oracle_feature_passed": 3,
+        "oracle_feature_total": 3,
+        "oracle_regression_passed": true,
+        "mutants_killed": 3,
+        "mutants_total": 3,
+        "mutations": [
+          {
+            "mutant_id": "M1",
+            "description": "Disable secret redaction in BadParameter",
+            "killed": true,
+            "detail": "Feature tests passed under mutant: 1/3"
+          },
+          {
+            "mutant_id": "M2",
+            "description": "Disable hide_input auto-redaction",
+            "killed": true,
+            "detail": "Feature tests passed under mutant: 0/3"
+          },
+          {
+            "mutant_id": "M3",
+            "description": "Disable redact_secrets masking in to_info_dict",
+            "killed": true,
+            "detail": "Feature tests passed under mutant: 2/3"
+          }
+        ],
+        "harbor_nop_reward": null,
+        "harbor_oracle_reward": null,
+        "notes": [
+          "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.52s",
+          "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.58s",
+          "Docker/Harbor CLI not installed on this host; ran local clean-clone pytest matrix + AST mutation testing."
+        ]
+      },
+      {
+        "task_id": "click-05-command-lifecycle-hooks",
+        "task_dir": "C:\\Users\\user\\Downloads\\Innodata\\generated_tasks\\click-05-command-lifecycle-hooks",
+        "harbor_cli_available": false,
+        "docker_available": false,
+        "nop_reward": 0.0,
+        "oracle_reward": 1.0,
+        "nop_feature_passed": 0,
+        "nop_feature_total": 2,
+        "nop_regression_passed": true,
+        "oracle_feature_passed": 2,
+        "oracle_feature_total": 2,
+        "oracle_regression_passed": true,
+        "mutants_killed": 3,
+        "mutants_total": 3,
+        "mutations": [
+          {
+            "mutant_id": "M1",
+            "description": "Skip before_invoke hooks",
+            "killed": true,
+            "detail": "Feature tests passed under mutant: 1/2"
+          },
+          {
+            "mutant_id": "M2",
+            "description": "Skip after_invoke hooks",
+            "killed": true,
+            "detail": "Feature tests passed under mutant: 1/2"
+          },
+          {
+            "mutant_id": "M3",
+            "description": "Report succeeded=True on command failure",
+            "killed": true,
+            "detail": "Feature tests passed under mutant: 1/2"
+          }
+        ],
+        "harbor_nop_reward": null,
+        "harbor_oracle_reward": null,
+        "notes": [
+          "nop regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.44s",
+          "oracle regression: 2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 14.69s",
+          "Docker/Harbor CLI not installed on this host; ran local clean-clone pytest matrix + AST mutation testing."
+        ]
+      }
+    ]
+  },
+  "tasks_detail": {
+    "click-01-option-mutex-requires": {
+      "task_id": "click-01-option-mutex-requires",
+      "instruction": "# Feature Request: Mutually Exclusive and Dependent Option Constraints\n\n## Overview\nExtend `click.Option` and `click.Command` so CLI authors can declaratively enforce cross-option relationships during argument parsing without writing custom parameter callbacks.\n\n## Requirements\n1. **`Option` Constructor Parameters**:\n   - Add two optional keyword arguments to `click.Option.__init__` (and store them on the `Option` instance as `tuple[str, ...]`):\n     - `mutually_exclusive: Sequence[str] | None = None` \u2014 names of other parameters that cannot be supplied alongside this option.\n     - `requires: Sequence[str] | None = None` \u2014 names of other parameters that must also be supplied whenever this option is supplied.\n   - Referenced names may be provided either as Python parameter names (e.g. `\"json_output\"`) or option flag spellings (e.g. `\"--json-output\"`). Normalize leading dashes and hyphens-to-underscores when matching target parameters.\n2. **Validation Timing & Semantics**:\n   - Perform constraint validation in `Command.parse_args` after all parameters have been parsed and `UNSET` values have been resolved, skipping checks when `ctx.resilient_parsing` is `True`.\n   - Consider a parameter \"supplied\" when its `ParameterSource` is neither `None` nor `ParameterSource.DEFAULT`, and:\n     - For boolean flags (`is_bool_flag`), its resolved value is truthy (`True`).\n     - For non-flag options, its resolved value is not `None`.\n   - When an option with `mutually_exclusive` is supplied and any listed conflicting parameter is also supplied, raise `click.UsageError` describing the conflicting options.\n   - When an option with `requires` is supplied and any listed required parameter is not supplied, raise `click.UsageError` describing the missing required dependency.\n3. **Compatibility**:\n   - Existing `Option` definitions, `to_info_dict()` schemas, and help output must remain unchanged when neither constraint is used.\n",
+      "patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..0ef6bed 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1393,10 +1393,59 @@ class Command:\n                 ).format(args=\" \".join(map(str, args)))\n             )\n \n+        if not ctx.resilient_parsing:\n+            self._validate_option_constraints(ctx)\n+\n         ctx.args = args\n         ctx._opt_prefixes.update(parser._opt_prefixes)\n         return args\n \n+    @staticmethod\n+    def _normalize_constraint_name(name: str) -> str:\n+        return name.lstrip(\"-\").replace(\"-\", \"_\")\n+\n+    @staticmethod\n+    def _is_param_supplied(ctx: Context, param: Parameter) -> bool:\n+        if param.name is None:\n+            return False\n+        source = ctx.get_parameter_source(param.name)\n+        if source is None or source == ParameterSource.DEFAULT:\n+            return False\n+        value = ctx.params.get(param.name)\n+        if isinstance(param, Option) and param.is_bool_flag:\n+            return bool(value)\n+        return value is not None\n+\n+    def _validate_option_constraints(self, ctx: Context) -> None:\n+        params = self.get_params(ctx)\n+        by_name: dict[str, Parameter] = {}\n+        for param in params:\n+            if param.name is not None:\n+                by_name[param.name] = param\n+                by_name[self._normalize_constraint_name(param.name)] = param\n+        for param in params:\n+            if not isinstance(param, Option):\n+                continue\n+            if not self._is_param_supplied(ctx, param):\n+                continue\n+            src_label = param.get_error_hint(ctx)\n+            for conflict in param.mutually_exclusive:\n+                target = by_name.get(self._normalize_constraint_name(conflict))\n+                if target is not None and self._is_param_supplied(ctx, target):\n+                    tgt_label = target.get_error_hint(ctx)\n+                    raise UsageError(\n+                        f\"Illegal usage: {src_label} is mutually exclusive with {tgt_label}.\",\n+                        ctx=ctx,\n+                    )\n+            for dep in param.requires:\n+                target = by_name.get(self._normalize_constraint_name(dep))\n+                if target is None or not self._is_param_supplied(ctx, target):\n+                    tgt_label = target.get_error_hint(ctx) if target is not None else f\"'{dep}'\"\n+                    raise UsageError(\n+                        f\"Illegal usage: {src_label} requires {tgt_label}.\",\n+                        ctx=ctx,\n+                    )\n+\n     def invoke(self, ctx: Context) -> t.Any:\n         \"\"\"Given a context, this invokes the attached callback (if it exists)\n         in the right way.\n@@ -2999,6 +3048,8 @@ class Option(Parameter):\n         show_choices: bool = True,\n         show_envvar: bool = False,\n         deprecated: bool | str = False,\n+        mutually_exclusive: cabc.Sequence[str] | None = None,\n+        requires: cabc.Sequence[str] | None = None,\n         **attrs: t.Any,\n     ) -> None:\n         super().__init__(\n@@ -3053,6 +3104,8 @@ class Option(Parameter):\n         self.show_default = show_default\n         self.show_choices = show_choices\n         self.show_envvar = show_envvar\n+        self.mutually_exclusive: tuple[str, ...] = tuple(mutually_exclusive or ())\n+        self.requires: tuple[str, ...] = tuple(requires or ())\n \n         # Phase 5: validate. Raises on illegal kwarg combinations.\n         self._validate(prompt, deprecated)\n",
+      "task_toml": "version = \"1.0\"\n\n[metadata]\ntask_id = \"click-01-option-mutex-requires\"\ntitle = \"Mutually Exclusive and Dependent Option Constraints\"\nrepository = \"https://github.com/pallets/click\"\nrepo_name = \"pallets/click\"\nbase_commit = \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1\"\nrelease_tag = \"8.5.1\"\nlanguage = \"python\"\nlicense = \"BSD-3-Clause\"\ndifficulty = \"medium\"\nvariation_axis = \"Parameter Validation & Constraint Rules\"\ntarget_subsystem = \"click.core.Option & Command.parse_args\"\nsynthesis_mode = \"deterministic-ast\"\nauthor_name = \"Team Pacers\"\n\n[verifier]\ntimeout_sec = 300.0\n\n[agent]\ntimeout_sec = 600.0\n\n[environment]\nbuild_timeout_sec = 600.0\ncpus = 2\nmemory_mb = 4096\nstorage_mb = 8192\n",
+      "dockerfile": "FROM python:3.12-slim\n\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n    git \\\n    && rm -rf /var/lib/apt/lists/*\n\nWORKDIR /app\n\nRUN git clone https://github.com/pallets/click.git /app \\\n    && git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 \\\n    && pip install --no-cache-dir -e . pytest\n",
+      "test_outputs": "import click\n\n\ndef test_mutually_exclusive_rejects_both_options(runner):\n    @click.command()\n    @click.option(\"--json\", \"as_json\", is_flag=True, mutually_exclusive=[\"as_yaml\"])\n    @click.option(\"--yaml\", \"as_yaml\", is_flag=True)\n    def export(as_json, as_yaml):\n        click.echo(f\"json={as_json},yaml={as_yaml}\")\n\n    ok = runner.invoke(export, [\"--json\"])\n    assert ok.exit_code == 0\n    assert \"json=True\" in ok.output\n\n    bad = runner.invoke(export, [\"--json\", \"--yaml\"])\n    assert bad.exit_code == 2\n    assert \"mutually exclusive\" in bad.output.lower()\n\n\ndef test_mutually_exclusive_ignores_false_negated_flag(runner):\n    @click.command()\n    @click.option(\"--json/--no-json\", default=False, mutually_exclusive=[\"--yaml\"])\n    @click.option(\"--yaml\", is_flag=True)\n    @click.option(\"--xml\", default=\"fallback\", mutually_exclusive=[\"--yaml\"])\n    def export(json, yaml, xml):\n        click.echo(f\"json={json},yaml={yaml},xml={xml}\")\n\n    res = runner.invoke(export, [\"--no-json\", \"--yaml\"])\n    assert res.exit_code == 0\n    assert \"json=False,yaml=True,xml=fallback\" in res.output\n\n\ndef test_requires_enforces_companion_option(runner):\n    @click.command()\n    @click.option(\"--ssl\", is_flag=True, requires=[\"cert_path\"])\n    @click.option(\"--cert-path\", default=None)\n    def serve(ssl, cert_path):\n        click.echo(f\"ssl={ssl},cert={cert_path}\")\n\n    missing = runner.invoke(serve, [\"--ssl\"])\n    assert missing.exit_code == 2\n    assert \"requires\" in missing.output.lower()\n\n    ok = runner.invoke(serve, [\"--ssl\", \"--cert-path\", \"/etc/cert.pem\"])\n    assert ok.exit_code == 0\n    assert \"cert=/etc/cert.pem\" in ok.output\n\n\ndef test_requires_accepts_envvar_source(runner):\n    @click.command()\n    @click.option(\"--deploy\", is_flag=True, requires=[\"token\"])\n    @click.option(\"--token\", envvar=\"APP_DEPLOY_TOKEN\")\n    def run(deploy, token):\n        click.echo(f\"deploy={deploy},ok={bool(token)}\")\n\n    res = runner.invoke(run, [\"--deploy\"], env={\"APP_DEPLOY_TOKEN\": \"tok-123\"})\n    assert res.exit_code == 0\n    assert \"ok=True\" in res.output\n",
+      "test_sh": "#!/bin/bash\nset -uo pipefail\n\nmkdir -p /logs/verifier\ncd /app\n\ncp /tests/test_outputs.py /app/tests/test_outputs.py\n\n# 1. Regression check: all existing pass_to_pass tests must pass.\nif ! pytest -q -m \"not stress\" --ignore=tests/test_outputs.py; then\n    echo \"0.0\" > /logs/verifier/reward.txt\n    exit 0\nfi\n\n# 2. Feature check: evaluate new feature tests and compute Harbor reward.\npython - << 'PY'\nimport json\nimport subprocess\nfrom pathlib import Path\n\nf2p = json.loads(Path(\"/tests/fail_to_pass.json\").read_text(encoding=\"utf-8\"))\npassed = 0\ntotal = len(f2p)\n\nfor node_id in f2p:\n    proc = subprocess.run([\"pytest\", \"-q\", node_id], capture_output=True, text=True)\n    if proc.returncode == 0:\n        passed += 1\n\nreward = 1.0 if (total > 0 and passed == total) else (passed / total if total else 0.0)\nPath(\"/logs/verifier/reward.txt\").write_text(f\"{reward:.4f}\\n\", encoding=\"utf-8\")\nprint(f\"Feature tests passed: {passed}/{total}, reward={reward:.4f}\")\nPY\n",
+      "fail_to_pass": [
+        "tests/test_outputs.py::test_mutually_exclusive_rejects_both_options",
+        "tests/test_outputs.py::test_mutually_exclusive_ignores_false_negated_flag",
+        "tests/test_outputs.py::test_requires_enforces_companion_option",
+        "tests/test_outputs.py::test_requires_accepts_envvar_source"
+      ],
+      "pass_to_pass": [
+        "tests/test_abort_interrupt.py",
+        "tests/test_arguments.py",
+        "tests/test_basic.py",
+        "tests/test_chain.py",
+        "tests/test_command_decorators.py",
+        "tests/test_commands.py",
+        "tests/test_compat.py",
+        "tests/test_context.py",
+        "tests/test_custom_classes.py",
+        "tests/test_defaults.py",
+        "tests/test_deprecations.py",
+        "tests/test_exceptions/test_FileError.py",
+        "tests/test_formatting.py",
+        "tests/test_imports.py",
+        "tests/test_info_dict.py",
+        "tests/test_normalization.py",
+        "tests/test_options.py",
+        "tests/test_parser.py",
+        "tests/test_shell_completion.py",
+        "tests/test_stream_lifecycle.py",
+        "tests/test_termui.py",
+        "tests/test_testing.py",
+        "tests/test_types/test_Choice.py",
+        "tests/test_types/test_convert_type.py",
+        "tests/test_types/test_File.py",
+        "tests/test_types/test_FloatRange.py",
+        "tests/test_types/test_FuncParamType.py",
+        "tests/test_types/test_IntRange.py",
+        "tests/test_types/test_ParamType.py",
+        "tests/test_types/test_Path.py",
+        "tests/test_utils/test__detect_program_name.py",
+        "tests/test_utils/test__expand_args.py",
+        "tests/test_utils/test_confirm.py",
+        "tests/test_utils/test_echo.py",
+        "tests/test_utils/test_echo_via_pager.py",
+        "tests/test_utils/test_format_filename.py",
+        "tests/test_utils/test_KeepOpenFile.py",
+        "tests/test_utils/test_LazyFile.py",
+        "tests/test_utils/test_make_default_short_help.py",
+        "tests/test_utils/test_open_file.py",
+        "tests/test_utils/test_prompt.py",
+        "tests/test_utils/test_sentinel.py",
+        "tests/test_utils/test_style.py"
+      ]
+    },
+    "click-02-group-aliases-prefix": {
+      "task_id": "click-02-group-aliases-prefix",
+      "instruction": "# Feature Request: Command Aliases and Ambiguity-Safe Prefix Dispatch\n\n## Overview\nExtend `click.Group` to support explicit command aliases and optional unique-prefix command matching.\n\n## Requirements\n1. **Explicit Command Aliases**:\n   - Update `Group.add_command(self, cmd, name=None, aliases=None)` to accept an optional `aliases: Sequence[str] | None = None` argument.\n   - Update `@group.command(...)` and `@group.group(...)` decorators so `aliases=[...]` can be passed directly when registering commands or nested groups.\n   - If an alias collides with an already registered command name or alias, raise `ValueError`.\n   - Invoking an alias must resolve to and execute the underlying canonical command (returning the canonical command name from `resolve_command`).\n   - In `Group.format_commands`, display registered aliases alongside the canonical command name (e.g. `status (st, stat)`).\n2. **Ambiguity-Safe Prefix Matching**:\n   - Add `allow_prefix_match: bool = False` to `Group.__init__`.\n   - When `allow_prefix_match=True` and an exact command or alias lookup fails (and the token is not an option flag):\n     - Match prefixes against registered command names and aliases.\n     - If all matching names/aliases map to a **single** canonical command, dispatch that canonical command.\n     - If matches map to **multiple** distinct canonical commands, raise `click.UsageError` listing the ambiguous matches.\n     - If zero matches exist, preserve the standard `NoSuchCommand` behavior.\n",
+      "patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..59d96cf 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1738,6 +1738,7 @@ class Group(Command):\n         subcommand_metavar: str | None = None,\n         chain: bool = False,\n         result_callback: t.Callable[..., t.Any] | None = None,\n+        allow_prefix_match: bool = False,\n         **kwargs: t.Any,\n     ) -> None:\n         super().__init__(name, **kwargs)\n@@ -1771,6 +1772,9 @@ class Group(Command):\n \n         self.subcommand_metavar = subcommand_metavar\n         self.chain = chain\n+        self.allow_prefix_match = allow_prefix_match\n+        self._aliases: dict[str, str] = {}\n+        self._command_aliases: dict[str, list[str]] = {}\n         # The result callback that is stored. This can be set or\n         # overridden with the :func:`result_callback` decorator.\n         self._result_callback = result_callback\n@@ -1800,7 +1804,12 @@ class Group(Command):\n         info_dict.update(commands=commands, chain=self.chain)\n         return info_dict\n \n-    def add_command(self, cmd: Command, name: str | None = None) -> None:\n+    def add_command(\n+        self,\n+        cmd: Command,\n+        name: str | None = None,\n+        aliases: cabc.Sequence[str] | None = None,\n+    ) -> None:\n         \"\"\"Registers another :class:`Command` with this group.  If the name\n         is not provided, the name of the command is used.\n         \"\"\"\n@@ -1808,7 +1817,16 @@ class Group(Command):\n         if name is None:\n             raise TypeError(\"Command has no name.\")\n         _check_nested_chain(self, name, cmd, register=True)\n+        if name in self._aliases:\n+            raise ValueError(f\"Command name {name!r} conflicts with existing alias.\")\n         self.commands[name] = cmd\n+        if aliases:\n+            registered: list[str] = self._command_aliases.setdefault(name, [])\n+            for alias in aliases:\n+                if alias in self.commands or alias in self._aliases:\n+                    raise ValueError(f\"Alias {alias!r} is already registered.\")\n+                self._aliases[alias] = name\n+                registered.append(alias)\n \n     @t.overload\n     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...\n@@ -1849,9 +1867,11 @@ class Group(Command):\n         if self.command_class and kwargs.get(\"cls\") is None:\n             kwargs[\"cls\"] = self.command_class\n \n+        aliases = kwargs.pop(\"aliases\", None)\n+\n         def decorator(f: t.Callable[..., t.Any]) -> Command:\n             cmd: Command = command(*args, **kwargs)(f)\n-            self.add_command(cmd)\n+            self.add_command(cmd, aliases=aliases)\n             return cmd\n \n         if func is not None:\n@@ -1901,9 +1921,11 @@ class Group(Command):\n             else:\n                 kwargs[\"cls\"] = self.group_class\n \n+        aliases = kwargs.pop(\"aliases\", None)\n+\n         def decorator(f: t.Callable[..., t.Any]) -> Group:\n             cmd: Group = group(*args, **kwargs)(f)\n-            self.add_command(cmd)\n+            self.add_command(cmd, aliases=aliases)\n             return cmd\n \n         if func is not None:\n@@ -1997,7 +2019,9 @@ class Group(Command):\n             rows = []\n             for subcommand, cmd in commands:\n                 help = cmd.get_short_help_str(limit)\n-                rows.append((subcommand, help))\n+                aliases = self._command_aliases.get(subcommand)\n+                label = f\"{subcommand} ({', '.join(aliases)})\" if aliases else subcommand\n+                rows.append((label, help))\n \n             if rows:\n                 with formatter.section(_(\"Commands\")):\n@@ -2099,6 +2123,31 @@ class Group(Command):\n             cmd_name = ctx.token_normalize_func(cmd_name)\n             cmd = self.get_command(ctx, cmd_name)\n \n+        if cmd is None and cmd_name in self._aliases:\n+            cmd_name = self._aliases[cmd_name]\n+            cmd = self.get_command(ctx, cmd_name)\n+\n+        if cmd is None and self.allow_prefix_match and not _split_opt(cmd_name)[0]:\n+            matches: dict[str, Command] = {}\n+            for candidate in self.list_commands(ctx):\n+                if candidate.startswith(cmd_name):\n+                    c_obj = self.get_command(ctx, candidate)\n+                    if c_obj is not None:\n+                        matches[candidate] = c_obj\n+            for alias_key, canonical in self._aliases.items():\n+                if alias_key.startswith(cmd_name):\n+                    c_obj = self.get_command(ctx, canonical)\n+                    if c_obj is not None:\n+                        matches[canonical] = c_obj\n+            if len(matches) == 1:\n+                cmd_name, cmd = next(iter(matches.items()))\n+            elif len(matches) > 1:\n+                joined = \", \".join(sorted(matches))\n+                raise UsageError(\n+                    f\"Ambiguous command {cmd_name!r}; matches: {joined}.\",\n+                    ctx=ctx,\n+                )\n+\n         # If we don't find the command we want to show an error message\n         # to the user that it was not provided.  However, there is\n         # something else we should do: if the first argument looks like\n",
+      "task_toml": "version = \"1.0\"\n\n[metadata]\ntask_id = \"click-02-group-aliases-prefix\"\ntitle = \"Command Aliases and Ambiguity-Safe Prefix Dispatch\"\nrepository = \"https://github.com/pallets/click\"\nrepo_name = \"pallets/click\"\nbase_commit = \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1\"\nrelease_tag = \"8.5.1\"\nlanguage = \"python\"\nlicense = \"BSD-3-Clause\"\ndifficulty = \"medium\"\nvariation_axis = \"Command Routing & Name Resolution\"\ntarget_subsystem = \"click.core.Group\"\nsynthesis_mode = \"deterministic-ast\"\nauthor_name = \"Team Pacers\"\n\n[verifier]\ntimeout_sec = 300.0\n\n[agent]\ntimeout_sec = 600.0\n\n[environment]\nbuild_timeout_sec = 600.0\ncpus = 2\nmemory_mb = 4096\nstorage_mb = 8192\n",
+      "dockerfile": "FROM python:3.12-slim\n\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n    git \\\n    && rm -rf /var/lib/apt/lists/*\n\nWORKDIR /app\n\nRUN git clone https://github.com/pallets/click.git /app \\\n    && git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 \\\n    && pip install --no-cache-dir -e . pytest\n",
+      "test_outputs": "import pytest\nimport click\n\n\ndef test_command_aliases_dispatch_and_help(runner):\n    @click.group()\n    def cli():\n        pass\n\n    @cli.command(aliases=[\"st\", \"stat\"])\n    def status():\n        \"\"\"Show repository status.\"\"\"\n        click.echo(\"status-ok\")\n\n    res1 = runner.invoke(cli, [\"st\"])\n    assert res1.exit_code == 0\n    assert res1.output.strip() == \"status-ok\"\n\n    res2 = runner.invoke(cli, [\"stat\"])\n    assert res2.exit_code == 0\n    assert res2.output.strip() == \"status-ok\"\n\n    help_res = runner.invoke(cli, [\"--help\"])\n    assert help_res.exit_code == 0\n    assert \"status (st, stat)\" in help_res.output\n\n\ndef test_alias_collision_raises_value_error():\n    @click.group()\n    def cli():\n        pass\n\n    @cli.command(aliases=[\"d\"])\n    def deploy():\n        pass\n\n    with pytest.raises(ValueError):\n        @cli.command(aliases=[\"d\"])\n        def destroy():\n            pass\n\n\ndef test_prefix_match_unique_and_ambiguous(runner):\n    @click.group(allow_prefix_match=True)\n    def cli():\n        pass\n\n    @cli.command()\n    def build():\n        click.echo(\"built\")\n\n    @cli.command()\n    def deploy():\n        click.echo(\"deployed\")\n\n    @cli.command()\n    def describe():\n        click.echo(\"described\")\n\n    ok = runner.invoke(cli, [\"bui\"])\n    assert ok.exit_code == 0\n    assert ok.output.strip() == \"built\"\n\n    amb = runner.invoke(cli, [\"de\"])\n    assert amb.exit_code == 2\n    assert \"ambiguous command\" in amb.output.lower()\n    assert \"deploy\" in amb.output and \"describe\" in amb.output\n\n    miss = runner.invoke(cli, [\"zzz\"])\n    assert miss.exit_code == 2\n    assert \"no such command\" in miss.output.lower()\n",
+      "test_sh": "#!/bin/bash\nset -uo pipefail\n\nmkdir -p /logs/verifier\ncd /app\n\ncp /tests/test_outputs.py /app/tests/test_outputs.py\n\n# 1. Regression check: all existing pass_to_pass tests must pass.\nif ! pytest -q -m \"not stress\" --ignore=tests/test_outputs.py; then\n    echo \"0.0\" > /logs/verifier/reward.txt\n    exit 0\nfi\n\n# 2. Feature check: evaluate new feature tests and compute Harbor reward.\npython - << 'PY'\nimport json\nimport subprocess\nfrom pathlib import Path\n\nf2p = json.loads(Path(\"/tests/fail_to_pass.json\").read_text(encoding=\"utf-8\"))\npassed = 0\ntotal = len(f2p)\n\nfor node_id in f2p:\n    proc = subprocess.run([\"pytest\", \"-q\", node_id], capture_output=True, text=True)\n    if proc.returncode == 0:\n        passed += 1\n\nreward = 1.0 if (total > 0 and passed == total) else (passed / total if total else 0.0)\nPath(\"/logs/verifier/reward.txt\").write_text(f\"{reward:.4f}\\n\", encoding=\"utf-8\")\nprint(f\"Feature tests passed: {passed}/{total}, reward={reward:.4f}\")\nPY\n",
+      "fail_to_pass": [
+        "tests/test_outputs.py::test_command_aliases_dispatch_and_help",
+        "tests/test_outputs.py::test_alias_collision_raises_value_error",
+        "tests/test_outputs.py::test_prefix_match_unique_and_ambiguous"
+      ],
+      "pass_to_pass": [
+        "tests/test_abort_interrupt.py",
+        "tests/test_arguments.py",
+        "tests/test_basic.py",
+        "tests/test_chain.py",
+        "tests/test_command_decorators.py",
+        "tests/test_commands.py",
+        "tests/test_compat.py",
+        "tests/test_context.py",
+        "tests/test_custom_classes.py",
+        "tests/test_defaults.py",
+        "tests/test_deprecations.py",
+        "tests/test_exceptions/test_FileError.py",
+        "tests/test_formatting.py",
+        "tests/test_imports.py",
+        "tests/test_info_dict.py",
+        "tests/test_normalization.py",
+        "tests/test_options.py",
+        "tests/test_parser.py",
+        "tests/test_shell_completion.py",
+        "tests/test_stream_lifecycle.py",
+        "tests/test_termui.py",
+        "tests/test_testing.py",
+        "tests/test_types/test_Choice.py",
+        "tests/test_types/test_convert_type.py",
+        "tests/test_types/test_File.py",
+        "tests/test_types/test_FloatRange.py",
+        "tests/test_types/test_FuncParamType.py",
+        "tests/test_types/test_IntRange.py",
+        "tests/test_types/test_ParamType.py",
+        "tests/test_types/test_Path.py",
+        "tests/test_utils/test__detect_program_name.py",
+        "tests/test_utils/test__expand_args.py",
+        "tests/test_utils/test_confirm.py",
+        "tests/test_utils/test_echo.py",
+        "tests/test_utils/test_echo_via_pager.py",
+        "tests/test_utils/test_format_filename.py",
+        "tests/test_utils/test_KeepOpenFile.py",
+        "tests/test_utils/test_LazyFile.py",
+        "tests/test_utils/test_make_default_short_help.py",
+        "tests/test_utils/test_open_file.py",
+        "tests/test_utils/test_prompt.py",
+        "tests/test_utils/test_sentinel.py",
+        "tests/test_utils/test_style.py"
+      ]
+    },
+    "click-03-command-help-json": {
+      "task_id": "click-03-command-help-json",
+      "instruction": "# Feature Request: Structured JSON Help & CLI Schema Export\n\n## Overview\nAdd deterministic JSON-serializable help schema export methods to `click.Command`, `click.Group`, and `click.Context` so external tools, documentation generators, and agent frameworks can inspect CLI interfaces without scraping plain-text `--help` output.\n\n## Requirements\n1. **`Command.to_help_dict(self, ctx: Context) -> dict[str, Any]`**:\n   - Return a JSON-serializable dictionary containing:\n     - `\"name\"`: `self.name`\n     - `\"usage\"`: `self.get_usage(ctx)`\n     - `\"help\"`: `self.help`\n     - `\"short_help\"`: `self.get_short_help_str()`\n     - `\"epilog\"`: `self.epilog`\n     - `\"hidden\"`: `self.hidden`\n     - `\"deprecated\"`: `self.deprecated`\n     - `\"params\"`: list of parameter dictionaries derived from `self.get_params(ctx)`, safely normalizing non-JSON types (such as tuples, callables, or enums) into JSON-compatible primitives.\n2. **`Group.to_help_dict(self, ctx: Context) -> dict[str, Any]`**:\n   - Extend `Command.to_help_dict` with `\"chain\": self.chain` and `\"commands\"`, mapping each visible (`not cmd.hidden`) subcommand name in `self.list_commands(ctx)` to its `to_help_dict` output using a properly scoped sub-context.\n3. **`get_help_json` Helpers**:\n   - Add `Command.get_help_json(self, ctx: Context, indent: int | None = 2) -> str` returning `json.dumps(self.to_help_dict(ctx), indent=indent)`.\n   - Add `Context.get_help_json(self, indent: int | None = 2) -> str` delegating to `self.command.get_help_json(self, indent=indent)`.\n4. **Backward Compatibility**:\n   - Do not modify existing `to_info_dict()` keys or formats.\n",
+      "patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..40046d8 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -550,6 +550,10 @@ class Context:\n             \"auto_envvar_prefix\": self.auto_envvar_prefix,\n         }\n \n+    def get_help_json(self, indent: int | None = 2) -> str:\n+        \"\"\"Serialize the command's structured help schema as JSON.\"\"\"\n+        return self.command.get_help_json(self, indent=indent)\n+\n     def __enter__(self) -> Self:\n         self._depth += 1\n         push_context(self)\n@@ -1088,6 +1092,40 @@ class Command:\n             \"deprecated\": self.deprecated,\n         }\n \n+    @classmethod\n+    def _json_safe(cls, value: t.Any) -> t.Any:\n+        if value is None or isinstance(value, (bool, int, float, str)):\n+            return value\n+        if isinstance(value, dict):\n+            return {str(k): cls._json_safe(v) for k, v in value.items()}\n+        if isinstance(value, (list, tuple, set)):\n+            return [cls._json_safe(item) for item in value]\n+        if callable(value):\n+            return getattr(value, \"__name__\", repr(value))\n+        return str(value)\n+\n+    def to_help_dict(self, ctx: Context) -> dict[str, t.Any]:\n+        \"\"\"Return a JSON-serializable help schema dictionary.\"\"\"\n+        return {\n+            \"name\": self.name,\n+            \"usage\": self.get_usage(ctx),\n+            \"help\": self.help,\n+            \"short_help\": self.get_short_help_str(),\n+            \"epilog\": self.epilog,\n+            \"hidden\": self.hidden,\n+            \"deprecated\": self.deprecated,\n+            \"params\": [\n+                self._json_safe(param.to_info_dict())\n+                for param in self.get_params(ctx)\n+            ],\n+        }\n+\n+    def get_help_json(self, ctx: Context, indent: int | None = 2) -> str:\n+        \"\"\"Return this command's structured help schema as a JSON string.\"\"\"\n+        import json\n+\n+        return json.dumps(self.to_help_dict(ctx), indent=indent)\n+\n     def __repr__(self) -> str:\n         return f\"<{self.__class__.__name__} {self.name}>\"\n \n@@ -1800,6 +1838,20 @@ class Group(Command):\n         info_dict.update(commands=commands, chain=self.chain)\n         return info_dict\n \n+    def to_help_dict(self, ctx: Context) -> dict[str, t.Any]:\n+        help_dict = super().to_help_dict(ctx)\n+        commands: dict[str, dict[str, t.Any]] = {}\n+        for name in self.list_commands(ctx):\n+            command = self.get_command(ctx, name)\n+            if command is None or command.hidden:\n+                continue\n+            sub_ctx = ctx._make_sub_context(command)\n+            with sub_ctx.scope(cleanup=False):\n+                commands[name] = command.to_help_dict(sub_ctx)\n+        help_dict[\"chain\"] = self.chain\n+        help_dict[\"commands\"] = commands\n+        return help_dict\n+\n     def add_command(self, cmd: Command, name: str | None = None) -> None:\n         \"\"\"Registers another :class:`Command` with this group.  If the name\n         is not provided, the name of the command is used.\n",
+      "task_toml": "version = \"1.0\"\n\n[metadata]\ntask_id = \"click-03-command-help-json\"\ntitle = \"Structured JSON Help & CLI Schema Export\"\nrepository = \"https://github.com/pallets/click\"\nrepo_name = \"pallets/click\"\nbase_commit = \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1\"\nrelease_tag = \"8.5.1\"\nlanguage = \"python\"\nlicense = \"BSD-3-Clause\"\ndifficulty = \"easy-medium\"\nvariation_axis = \"Introspection & Structured Output Formatting\"\ntarget_subsystem = \"click.core.Command, Group & Context\"\nsynthesis_mode = \"deterministic-ast\"\nauthor_name = \"Team Pacers\"\n\n[verifier]\ntimeout_sec = 300.0\n\n[agent]\ntimeout_sec = 600.0\n\n[environment]\nbuild_timeout_sec = 600.0\ncpus = 2\nmemory_mb = 4096\nstorage_mb = 8192\n",
+      "dockerfile": "FROM python:3.12-slim\n\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n    git \\\n    && rm -rf /var/lib/apt/lists/*\n\nWORKDIR /app\n\nRUN git clone https://github.com/pallets/click.git /app \\\n    && git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 \\\n    && pip install --no-cache-dir -e . pytest\n",
+      "test_outputs": "import json\nimport click\n\n\ndef test_command_help_json_serializable_with_callables():\n    @click.command()\n    @click.option(\"--count\", default=lambda: 3, type=click.Choice([\"1\", \"3\", \"5\"]))\n    @click.argument(\"target\")\n    def sync(count, target):\n        \"\"\"Synchronize target artifacts.\"\"\"\n\n    with click.Context(sync, info_name=\"sync\") as ctx:\n        raw = ctx.get_help_json()\n        parsed = json.loads(raw)\n\n    assert parsed[\"name\"] == \"sync\"\n    assert \"Usage: sync\" in parsed[\"usage\"]\n    assert parsed[\"short_help\"] == \"Synchronize target artifacts.\"\n    param_names = [p[\"name\"] for p in parsed[\"params\"]]\n    assert \"count\" in param_names and \"target\" in param_names\n\n\ndef test_group_to_help_dict_skips_hidden_commands():\n    @click.group()\n    def cli():\n        \"\"\"Root CLI.\"\"\"\n\n    @cli.command()\n    def visible():\n        \"\"\"Visible subcommand.\"\"\"\n\n    @cli.command(hidden=True)\n    def secret():\n        \"\"\"Hidden subcommand.\"\"\"\n\n    with click.Context(cli, info_name=\"cli\") as ctx:\n        data = json.loads(cli.get_help_json(ctx, indent=None))\n\n    assert \"visible\" in data[\"commands\"]\n    assert \"secret\" not in data[\"commands\"]\n    assert data[\"commands\"][\"visible\"][\"usage\"].startswith(\"Usage: cli visible\")\n",
+      "test_sh": "#!/bin/bash\nset -uo pipefail\n\nmkdir -p /logs/verifier\ncd /app\n\ncp /tests/test_outputs.py /app/tests/test_outputs.py\n\n# 1. Regression check: all existing pass_to_pass tests must pass.\nif ! pytest -q -m \"not stress\" --ignore=tests/test_outputs.py; then\n    echo \"0.0\" > /logs/verifier/reward.txt\n    exit 0\nfi\n\n# 2. Feature check: evaluate new feature tests and compute Harbor reward.\npython - << 'PY'\nimport json\nimport subprocess\nfrom pathlib import Path\n\nf2p = json.loads(Path(\"/tests/fail_to_pass.json\").read_text(encoding=\"utf-8\"))\npassed = 0\ntotal = len(f2p)\n\nfor node_id in f2p:\n    proc = subprocess.run([\"pytest\", \"-q\", node_id], capture_output=True, text=True)\n    if proc.returncode == 0:\n        passed += 1\n\nreward = 1.0 if (total > 0 and passed == total) else (passed / total if total else 0.0)\nPath(\"/logs/verifier/reward.txt\").write_text(f\"{reward:.4f}\\n\", encoding=\"utf-8\")\nprint(f\"Feature tests passed: {passed}/{total}, reward={reward:.4f}\")\nPY\n",
+      "fail_to_pass": [
+        "tests/test_outputs.py::test_command_help_json_serializable_with_callables",
+        "tests/test_outputs.py::test_group_to_help_dict_skips_hidden_commands"
+      ],
+      "pass_to_pass": [
+        "tests/test_abort_interrupt.py",
+        "tests/test_arguments.py",
+        "tests/test_basic.py",
+        "tests/test_chain.py",
+        "tests/test_command_decorators.py",
+        "tests/test_commands.py",
+        "tests/test_compat.py",
+        "tests/test_context.py",
+        "tests/test_custom_classes.py",
+        "tests/test_defaults.py",
+        "tests/test_deprecations.py",
+        "tests/test_exceptions/test_FileError.py",
+        "tests/test_formatting.py",
+        "tests/test_imports.py",
+        "tests/test_info_dict.py",
+        "tests/test_normalization.py",
+        "tests/test_options.py",
+        "tests/test_parser.py",
+        "tests/test_shell_completion.py",
+        "tests/test_stream_lifecycle.py",
+        "tests/test_termui.py",
+        "tests/test_testing.py",
+        "tests/test_types/test_Choice.py",
+        "tests/test_types/test_convert_type.py",
+        "tests/test_types/test_File.py",
+        "tests/test_types/test_FloatRange.py",
+        "tests/test_types/test_FuncParamType.py",
+        "tests/test_types/test_IntRange.py",
+        "tests/test_types/test_ParamType.py",
+        "tests/test_types/test_Path.py",
+        "tests/test_utils/test__detect_program_name.py",
+        "tests/test_utils/test__expand_args.py",
+        "tests/test_utils/test_confirm.py",
+        "tests/test_utils/test_echo.py",
+        "tests/test_utils/test_echo_via_pager.py",
+        "tests/test_utils/test_format_filename.py",
+        "tests/test_utils/test_KeepOpenFile.py",
+        "tests/test_utils/test_LazyFile.py",
+        "tests/test_utils/test_make_default_short_help.py",
+        "tests/test_utils/test_open_file.py",
+        "tests/test_utils/test_prompt.py",
+        "tests/test_utils/test_sentinel.py",
+        "tests/test_utils/test_style.py"
+      ]
+    },
+    "click-04-param-secret-redaction": {
+      "task_id": "click-04-param-secret-redaction",
+      "instruction": "# Feature Request: Secret Parameter Redaction in Diagnostics and Info Dicts\n\n## Overview\nPrevent sensitive parameter values (API keys, tokens, passwords) from leaking into validation error messages and serialized CLI introspection dictionaries.\n\n## Requirements\n1. **`redact` Flag on `Parameter` and `Option`**:\n   - Add `redact: bool = False` to `Parameter.__init__` and store `self.redact`.\n   - Add `redact: bool | None = None` to `Option.__init__`. When `redact is None`, it must default to `bool(hide_input and not prompt)` so non-prompt options with `hide_input=True` automatically enable CLI/envvar redaction unless explicitly overridden with `redact=False` (preserving `click.termui`'s native prompt masking when `prompt` is enabled).\n2. **Error Message Redaction**:\n   - In `Parameter.process_value`, if `self.redact` is `True` and `type_cast_value` raises `click.BadParameter`, sanitize `exc.message` so the raw offending value (and its `repr()`) is replaced with `\"***\"` / `\"'***'\"` before propagating.\n3. **Context Info Dict Redaction**:\n   - Update `Context.to_info_dict(self, redact_secrets: bool = False) -> dict[str, Any]`.\n   - When `redact_secrets=False` (default), behavior and keys remain 100% identical to baseline.\n   - When `redact_secrets=True`, replace any non-`None` `\"default\"` value of parameters with `redact=True` across the command tree (including nested subcommands) with `\"***\"`.\n",
+      "patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..fc96a59 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -529,7 +529,27 @@ class Context:\n         )\n         return self._protected_args\n \n-    def to_info_dict(self) -> dict[str, t.Any]:\n+    @classmethod\n+    def _redact_command_info(\n+        cls, info: dict[str, t.Any], cmd: Command, ctx: Context\n+    ) -> None:\n+        redacted_names = {\n+            p.name\n+            for p in cmd.get_params(ctx)\n+            if p.name is not None and getattr(p, \"redact\", False)\n+        }\n+        for param_info in info.get(\"params\", []):\n+            if param_info.get(\"name\") in redacted_names and param_info.get(\"default\") is not None:\n+                param_info[\"default\"] = \"***\"\n+        if isinstance(cmd, Group) and \"commands\" in info:\n+            for sub_name, sub_info in info[\"commands\"].items():\n+                sub_cmd = cmd.get_command(ctx, sub_name)\n+                if sub_cmd is not None:\n+                    sub_ctx = ctx._make_sub_context(sub_cmd)\n+                    with sub_ctx.scope(cleanup=False):\n+                        cls._redact_command_info(sub_info, sub_cmd, sub_ctx)\n+\n+    def to_info_dict(self, redact_secrets: bool = False) -> dict[str, t.Any]:\n         \"\"\"Gather information that could be useful for a tool generating\n         user-facing documentation. This traverses the entire CLI\n         structure.\n@@ -541,8 +561,11 @@ class Context:\n \n         .. versionadded:: 8.0\n         \"\"\"\n+        command_info = self.command.to_info_dict(self)\n+        if redact_secrets:\n+            self._redact_command_info(command_info, self.command, self)\n         return {\n-            \"command\": self.command.to_info_dict(self),\n+            \"command\": command_info,\n             \"info_name\": self.info_name,\n             \"allow_extra_args\": self.allow_extra_args,\n             \"allow_interspersed_args\": self.allow_interspersed_args,\n@@ -2352,6 +2375,7 @@ class Parameter(ABC):\n         | None = None,\n         deprecated: bool | str = False,\n         help: str | None = None,\n+        redact: bool = False,\n     ) -> None:\n         self.name, self.opts, self.secondary_opts = self._parse_decls(\n             param_decls or (), expose_value\n@@ -2382,6 +2406,7 @@ class Parameter(ABC):\n         self.envvar = envvar\n         self._custom_shell_complete = shell_complete\n         self.deprecated = deprecated\n+        self.redact = redact\n \n         if help:\n             help = inspect.cleandoc(help)\n@@ -2659,7 +2684,17 @@ class Parameter(ABC):\n             if self.multiple or self.nargs == -1:\n                 value = ()\n         else:\n-            value = self.type_cast_value(ctx, value)\n+            try:\n+                value = self.type_cast_value(ctx, value)\n+            except BadParameter as exc:\n+                src = ctx.get_parameter_source(self.name) if self.name else None\n+                if self.redact and src != ParameterSource.PROMPT:\n+                    items = value if isinstance(value, (list, tuple)) else (value,)\n+                    for item in items:\n+                        raw = str(item)\n+                        if raw:\n+                            exc.message = exc.message.replace(repr(item), \"'***'\").replace(raw, \"***\")\n+                raise\n \n         if self.required and self.value_is_missing(value):\n             raise MissingParameter(ctx=ctx, param=self)\n@@ -2999,6 +3034,7 @@ class Option(Parameter):\n         show_choices: bool = True,\n         show_envvar: bool = False,\n         deprecated: bool | str = False,\n+        redact: bool | None = None,\n         **attrs: t.Any,\n     ) -> None:\n         super().__init__(\n@@ -3007,6 +3043,7 @@ class Option(Parameter):\n             multiple=multiple,\n             deprecated=deprecated,\n             help=help,\n+            redact=bool(hide_input and not prompt) if redact is None else redact,\n             **attrs,\n         )\n \n",
+      "task_toml": "version = \"1.0\"\n\n[metadata]\ntask_id = \"click-04-param-secret-redaction\"\ntitle = \"Secret Parameter Redaction in Diagnostics and Info Dicts\"\nrepository = \"https://github.com/pallets/click\"\nrepo_name = \"pallets/click\"\nbase_commit = \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1\"\nrelease_tag = \"8.5.1\"\nlanguage = \"python\"\nlicense = \"BSD-3-Clause\"\ndifficulty = \"medium\"\nvariation_axis = \"Security & Sensitive Diagnostic Redaction\"\ntarget_subsystem = \"click.core.Parameter, Option, Context & BadParameter\"\nsynthesis_mode = \"deterministic-ast\"\nauthor_name = \"Team Pacers\"\n\n[verifier]\ntimeout_sec = 300.0\n\n[agent]\ntimeout_sec = 600.0\n\n[environment]\nbuild_timeout_sec = 600.0\ncpus = 2\nmemory_mb = 4096\nstorage_mb = 8192\n",
+      "dockerfile": "FROM python:3.12-slim\n\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n    git \\\n    && rm -rf /var/lib/apt/lists/*\n\nWORKDIR /app\n\nRUN git clone https://github.com/pallets/click.git /app \\\n    && git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 \\\n    && pip install --no-cache-dir -e . pytest\n",
+      "test_outputs": "import click\n\n\ndef test_bad_parameter_redacts_secret_value(runner):\n    @click.command()\n    @click.option(\"--pin\", type=click.INT, redact=True)\n    def auth(pin):\n        click.echo(\"ok\")\n\n    res = runner.invoke(auth, [\"--pin\", \"my-secret-token-999\"])\n    assert res.exit_code == 2\n    assert \"my-secret-token-999\" not in res.output\n    assert \"***\" in res.output\n\n\ndef test_hide_input_enables_redaction_unless_overridden(runner):\n    @click.command()\n    @click.option(\"--code\", type=click.INT, hide_input=True)\n    @click.option(\"--visible\", type=click.INT, hide_input=True, redact=False)\n    def login(code, visible):\n        pass\n\n    r1 = runner.invoke(login, [\"--code\", \"secret123\"])\n    assert r1.exit_code == 2\n    assert \"secret123\" not in r1.output\n\n    r2 = runner.invoke(login, [\"--visible\", \"shown123\"])\n    assert r2.exit_code == 2\n    assert \"shown123\" in r2.output\n\n\ndef test_context_to_info_dict_redact_secrets_nested_group():\n    @click.group()\n    def cli():\n        pass\n\n    @cli.command()\n    @click.option(\"--token\", default=\"top-secret-default\", redact=True)\n    @click.option(\"--mode\", default=\"prod\")\n    def push(token, mode):\n        pass\n\n    with click.Context(cli, info_name=\"cli\") as ctx:\n        unredacted = ctx.to_info_dict()\n        redacted = ctx.to_info_dict(redact_secrets=True)\n\n    push_unredacted = {\n        p[\"name\"]: p[\"default\"] for p in unredacted[\"command\"][\"commands\"][\"push\"][\"params\"]\n    }\n    push_redacted = {\n        p[\"name\"]: p[\"default\"] for p in redacted[\"command\"][\"commands\"][\"push\"][\"params\"]\n    }\n    assert push_unredacted[\"token\"] == \"top-secret-default\"\n    assert push_redacted[\"token\"] == \"***\"\n    assert push_redacted[\"mode\"] == \"prod\"\n",
+      "test_sh": "#!/bin/bash\nset -uo pipefail\n\nmkdir -p /logs/verifier\ncd /app\n\ncp /tests/test_outputs.py /app/tests/test_outputs.py\n\n# 1. Regression check: all existing pass_to_pass tests must pass.\nif ! pytest -q -m \"not stress\" --ignore=tests/test_outputs.py; then\n    echo \"0.0\" > /logs/verifier/reward.txt\n    exit 0\nfi\n\n# 2. Feature check: evaluate new feature tests and compute Harbor reward.\npython - << 'PY'\nimport json\nimport subprocess\nfrom pathlib import Path\n\nf2p = json.loads(Path(\"/tests/fail_to_pass.json\").read_text(encoding=\"utf-8\"))\npassed = 0\ntotal = len(f2p)\n\nfor node_id in f2p:\n    proc = subprocess.run([\"pytest\", \"-q\", node_id], capture_output=True, text=True)\n    if proc.returncode == 0:\n        passed += 1\n\nreward = 1.0 if (total > 0 and passed == total) else (passed / total if total else 0.0)\nPath(\"/logs/verifier/reward.txt\").write_text(f\"{reward:.4f}\\n\", encoding=\"utf-8\")\nprint(f\"Feature tests passed: {passed}/{total}, reward={reward:.4f}\")\nPY\n",
+      "fail_to_pass": [
+        "tests/test_outputs.py::test_bad_parameter_redacts_secret_value",
+        "tests/test_outputs.py::test_hide_input_enables_redaction_unless_overridden",
+        "tests/test_outputs.py::test_context_to_info_dict_redact_secrets_nested_group"
+      ],
+      "pass_to_pass": [
+        "tests/test_abort_interrupt.py",
+        "tests/test_arguments.py",
+        "tests/test_basic.py",
+        "tests/test_chain.py",
+        "tests/test_command_decorators.py",
+        "tests/test_commands.py",
+        "tests/test_compat.py",
+        "tests/test_context.py",
+        "tests/test_custom_classes.py",
+        "tests/test_defaults.py",
+        "tests/test_deprecations.py",
+        "tests/test_exceptions/test_FileError.py",
+        "tests/test_formatting.py",
+        "tests/test_imports.py",
+        "tests/test_info_dict.py",
+        "tests/test_normalization.py",
+        "tests/test_options.py",
+        "tests/test_parser.py",
+        "tests/test_shell_completion.py",
+        "tests/test_stream_lifecycle.py",
+        "tests/test_termui.py",
+        "tests/test_testing.py",
+        "tests/test_types/test_Choice.py",
+        "tests/test_types/test_convert_type.py",
+        "tests/test_types/test_File.py",
+        "tests/test_types/test_FloatRange.py",
+        "tests/test_types/test_FuncParamType.py",
+        "tests/test_types/test_IntRange.py",
+        "tests/test_types/test_ParamType.py",
+        "tests/test_types/test_Path.py",
+        "tests/test_utils/test__detect_program_name.py",
+        "tests/test_utils/test__expand_args.py",
+        "tests/test_utils/test_confirm.py",
+        "tests/test_utils/test_echo.py",
+        "tests/test_utils/test_echo_via_pager.py",
+        "tests/test_utils/test_format_filename.py",
+        "tests/test_utils/test_KeepOpenFile.py",
+        "tests/test_utils/test_LazyFile.py",
+        "tests/test_utils/test_make_default_short_help.py",
+        "tests/test_utils/test_open_file.py",
+        "tests/test_utils/test_prompt.py",
+        "tests/test_utils/test_sentinel.py",
+        "tests/test_utils/test_style.py"
+      ]
+    },
+    "click-05-command-lifecycle-hooks": {
+      "task_id": "click-05-command-lifecycle-hooks",
+      "instruction": "# Feature Request: Pre/Post Execution Lifecycle Hooks and Timing Metadata\n\n## Overview\nAdd lightweight per-command `before_invoke` and `after_invoke` lifecycle hook decorators on `click.Command` along with structured execution statistics on `click.Context`.\n\n## Requirements\n1. **Hook Registration Decorators on `Command`**:\n   - Add `@cmd.before_invoke` decorator: registers a callable `hook(ctx: Context) -> Any` executed immediately before `cmd.callback` in registration order, and returns the decorated callable unchanged.\n   - Add `@cmd.after_invoke` decorator: registers a callable `hook(ctx: Context, result: Any) -> Any` executed immediately after `cmd.callback` succeeds, in registration order, and returns the decorated callable unchanged.\n2. **Execution Statistics (`ctx.execution_stats`)**:\n   - Initialize `Context.execution_stats: dict[str, Any] | None = None`.\n   - During `Command.invoke(ctx)`, measure execution duration using a monotonic high-resolution timer (`time.perf_counter()`).\n   - Set `ctx.execution_stats` to:\n     - `\"command\"`: `self.name`\n     - `\"duration_ms\"`: non-negative float duration in milliseconds\n     - `\"succeeded\"`: `True` if callback completed without raising, `False` if an exception occurred (re-raising the original exception after recording stats).\n   - `ctx.execution_stats` must be populated *before* `after_invoke` hooks execute so post-hooks can inspect timing and success metadata.\n3. **Compatibility**:\n   - Preserve existing `Command.invoke`, `Group.invoke`, `result_callback`, and `CliRunner` return values.\n",
+      "patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..8ca5ebb 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -409,6 +409,7 @@ class Context:\n         #: figure out which ones.  If you require this knowledge you\n         #: should use a :func:`result_callback`.\n         self.invoked_subcommand = None\n+        self.execution_stats: dict[str, t.Any] | None = None\n \n         if terminal_width is None and parent is not None:\n             terminal_width = parent.terminal_width\n@@ -1076,6 +1077,8 @@ class Command:\n         self.no_args_is_help = no_args_is_help\n         self.hidden = hidden\n         self.deprecated = deprecated\n+        self._before_invoke_hooks: list[t.Callable[[Context], t.Any]] = []\n+        self._after_invoke_hooks: list[t.Callable[[Context, t.Any], t.Any]] = []\n \n     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:\n         return {\n@@ -1088,6 +1091,20 @@ class Command:\n             \"deprecated\": self.deprecated,\n         }\n \n+    def before_invoke(\n+        self, func: t.Callable[[Context], t.Any]\n+    ) -> t.Callable[[Context], t.Any]:\n+        \"\"\"Register a hook invoked right before the command callback.\"\"\"\n+        self._before_invoke_hooks.append(func)\n+        return func\n+\n+    def after_invoke(\n+        self, func: t.Callable[[Context, t.Any], t.Any]\n+    ) -> t.Callable[[Context, t.Any], t.Any]:\n+        \"\"\"Register a hook invoked after the command callback succeeds.\"\"\"\n+        self._after_invoke_hooks.append(func)\n+        return func\n+\n     def __repr__(self) -> str:\n         return f\"<{self.__class__.__name__} {self.name}>\"\n \n@@ -1410,8 +1427,32 @@ class Command:\n             )\n             echo(style(message, fg=\"red\"), err=True)\n \n-        if self.callback is not None:\n-            return ctx.invoke(self.callback, **ctx.params)\n+        import time\n+\n+        for hook in self._before_invoke_hooks:\n+            hook(ctx)\n+\n+        start = time.perf_counter()\n+        result: t.Any = None\n+        try:\n+            if self.callback is not None:\n+                result = ctx.invoke(self.callback, **ctx.params)\n+        except BaseException:\n+            ctx.execution_stats = {\n+                \"command\": self.name,\n+                \"duration_ms\": round((time.perf_counter() - start) * 1000.0, 3),\n+                \"succeeded\": False,\n+            }\n+            raise\n+\n+        ctx.execution_stats = {\n+            \"command\": self.name,\n+            \"duration_ms\": round((time.perf_counter() - start) * 1000.0, 3),\n+            \"succeeded\": True,\n+        }\n+        for hook in self._after_invoke_hooks:\n+            hook(ctx, result)\n+        return result\n \n     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:\n         \"\"\"Return a list of completions for the incomplete value. Looks\n",
+      "task_toml": "version = \"1.0\"\n\n[metadata]\ntask_id = \"click-05-command-lifecycle-hooks\"\ntitle = \"Pre/Post Execution Lifecycle Hooks and Timing Metadata\"\nrepository = \"https://github.com/pallets/click\"\nrepo_name = \"pallets/click\"\nbase_commit = \"cf19179e8e2fd54c601378cec9e0d21bb12b6fb1\"\nrelease_tag = \"8.5.1\"\nlanguage = \"python\"\nlicense = \"BSD-3-Clause\"\ndifficulty = \"medium-hard\"\nvariation_axis = \"Execution Lifecycle & Telemetry Hooks\"\ntarget_subsystem = \"click.core.Command & Context\"\nsynthesis_mode = \"deterministic-ast\"\nauthor_name = \"Team Pacers\"\n\n[verifier]\ntimeout_sec = 300.0\n\n[agent]\ntimeout_sec = 600.0\n\n[environment]\nbuild_timeout_sec = 600.0\ncpus = 2\nmemory_mb = 4096\nstorage_mb = 8192\n",
+      "dockerfile": "FROM python:3.12-slim\n\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n    git \\\n    && rm -rf /var/lib/apt/lists/*\n\nWORKDIR /app\n\nRUN git clone https://github.com/pallets/click.git /app \\\n    && git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 \\\n    && pip install --no-cache-dir -e . pytest\n",
+      "test_outputs": "import click\n\n\ndef test_before_and_after_invoke_hook_ordering_and_stats(runner):\n    events = []\n    observed_stats = {}\n\n    @click.command()\n    @click.option(\"--name\", default=\"world\")\n    @click.pass_context\n    def greet(ctx, name):\n        events.append((\"body\", ctx.execution_stats))\n        return f\"hello {name}\"\n\n    @greet.before_invoke\n    def on_before(ctx):\n        events.append((\"before_1\", ctx.params[\"name\"]))\n\n    @greet.before_invoke\n    def on_before_two(ctx):\n        events.append((\"before_2\", ctx.info_name))\n\n    @greet.after_invoke\n    def on_after(ctx, result):\n        events.append((\"after\", result))\n        observed_stats.update(ctx.execution_stats or {})\n\n    res = runner.invoke(greet, [\"--name\", \"pacers\"], standalone_mode=False)\n    assert res.exit_code == 0\n    assert res.return_value == \"hello pacers\"\n    assert [e[0] for e in events] == [\"before_1\", \"before_2\", \"body\", \"after\"]\n    assert events[2][1] is None\n    assert events[3][1] == \"hello pacers\"\n    assert observed_stats[\"command\"] == \"greet\"\n    assert observed_stats[\"succeeded\"] is True\n    assert isinstance(observed_stats[\"duration_ms\"], float)\n    assert observed_stats[\"duration_ms\"] >= 0.0\n\n\ndef test_execution_stats_records_failure_and_skips_after_hooks(runner):\n    after_called = False\n    captured_ctx = []\n\n    @click.command()\n    @click.pass_context\n    def boom(ctx):\n        captured_ctx.append(ctx)\n        raise click.ClickException(\"intentional failure\")\n\n    @boom.after_invoke\n    def on_after(ctx, result):\n        nonlocal after_called\n        after_called = True\n\n    res = runner.invoke(boom)\n    assert res.exit_code == 1\n    assert after_called is False\n    assert len(captured_ctx) == 1\n    assert captured_ctx[0].execution_stats[\"succeeded\"] is False\n    assert captured_ctx[0].execution_stats[\"command\"] == \"boom\"\n",
+      "test_sh": "#!/bin/bash\nset -uo pipefail\n\nmkdir -p /logs/verifier\ncd /app\n\ncp /tests/test_outputs.py /app/tests/test_outputs.py\n\n# 1. Regression check: all existing pass_to_pass tests must pass.\nif ! pytest -q -m \"not stress\" --ignore=tests/test_outputs.py; then\n    echo \"0.0\" > /logs/verifier/reward.txt\n    exit 0\nfi\n\n# 2. Feature check: evaluate new feature tests and compute Harbor reward.\npython - << 'PY'\nimport json\nimport subprocess\nfrom pathlib import Path\n\nf2p = json.loads(Path(\"/tests/fail_to_pass.json\").read_text(encoding=\"utf-8\"))\npassed = 0\ntotal = len(f2p)\n\nfor node_id in f2p:\n    proc = subprocess.run([\"pytest\", \"-q\", node_id], capture_output=True, text=True)\n    if proc.returncode == 0:\n        passed += 1\n\nreward = 1.0 if (total > 0 and passed == total) else (passed / total if total else 0.0)\nPath(\"/logs/verifier/reward.txt\").write_text(f\"{reward:.4f}\\n\", encoding=\"utf-8\")\nprint(f\"Feature tests passed: {passed}/{total}, reward={reward:.4f}\")\nPY\n",
+      "fail_to_pass": [
+        "tests/test_outputs.py::test_before_and_after_invoke_hook_ordering_and_stats",
+        "tests/test_outputs.py::test_execution_stats_records_failure_and_skips_after_hooks"
+      ],
+      "pass_to_pass": [
+        "tests/test_abort_interrupt.py",
+        "tests/test_arguments.py",
+        "tests/test_basic.py",
+        "tests/test_chain.py",
+        "tests/test_command_decorators.py",
+        "tests/test_commands.py",
+        "tests/test_compat.py",
+        "tests/test_context.py",
+        "tests/test_custom_classes.py",
+        "tests/test_defaults.py",
+        "tests/test_deprecations.py",
+        "tests/test_exceptions/test_FileError.py",
+        "tests/test_formatting.py",
+        "tests/test_imports.py",
+        "tests/test_info_dict.py",
+        "tests/test_normalization.py",
+        "tests/test_options.py",
+        "tests/test_parser.py",
+        "tests/test_shell_completion.py",
+        "tests/test_stream_lifecycle.py",
+        "tests/test_termui.py",
+        "tests/test_testing.py",
+        "tests/test_types/test_Choice.py",
+        "tests/test_types/test_convert_type.py",
+        "tests/test_types/test_File.py",
+        "tests/test_types/test_FloatRange.py",
+        "tests/test_types/test_FuncParamType.py",
+        "tests/test_types/test_IntRange.py",
+        "tests/test_types/test_ParamType.py",
+        "tests/test_types/test_Path.py",
+        "tests/test_utils/test__detect_program_name.py",
+        "tests/test_utils/test__expand_args.py",
+        "tests/test_utils/test_confirm.py",
+        "tests/test_utils/test_echo.py",
+        "tests/test_utils/test_echo_via_pager.py",
+        "tests/test_utils/test_format_filename.py",
+        "tests/test_utils/test_KeepOpenFile.py",
+        "tests/test_utils/test_LazyFile.py",
+        "tests/test_utils/test_make_default_short_help.py",
+        "tests/test_utils/test_open_file.py",
+        "tests/test_utils/test_prompt.py",
+        "tests/test_utils/test_sentinel.py",
+        "tests/test_utils/test_style.py"
+      ]
+    }
+  },
+  "live_demos": {
+    "click-01-option-mutex-requires": {
+      "task_id": "click-01-option-mutex-requires",
+      "nop": {
+        "passed": 0,
+        "total": 4,
+        "reward": 0.0,
+        "log": "============================= test session starts =============================\nplatform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\\Python314\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\user\\Downloads\\Innodata\\.repoforge_tmp\\demo_hidwf70_\\click_demo\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_outputs.py::test_mutually_exclusive_rejects_both_options FAILED [ 25%]\ntests/test_outputs.py::test_mutually_exclusive_ignores_false_negated_flag FAILED [ 50%]\ntests/test_outputs.py::test_requires_enforces_companion_option FAILED    [ 75%]\ntests/test_outputs.py::test_requires_accepts_envvar_source FAILED        [100%]\n\n================================== FAILURES ===================================\n________________ test_mutually_exclusive_rejects_both_options _________________\ntests\\test_outputs.py:6: in test_mutually_exclusive_rejects_both_options\n    @click.option(\"--json\", \"as_json\", is_flag=True, mutually_exclusive=[\"as_yaml\"])\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\core.py:3004: in __init__\n    super().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'\n_____________ test_mutually_exclusive_ignores_false_negated_flag ______________\ntests\\test_outputs.py:24: in test_mutually_exclusive_ignores_false_negated_flag\n    @click.option(\"--xml\", default=\"fallback\", mutually_exclusive=[\"--yaml\"])\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\core.py:3004: in __init__\n    super().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'mutually_exclusive'\n___________________ test_requires_enforces_companion_option ___________________\ntests\\test_outputs.py:35: in test_requires_enforces_companion_option\n    @click.option(\"--ssl\", is_flag=True, requires=[\"cert_path\"])\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\core.py:3004: in __init__\n    super().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'. Did you mean 'required'?\n_____________________ test_requires_accepts_envvar_source _____________________\ntests\\test_outputs.py:51: in test_requires_accepts_envvar_source\n    @click.option(\"--deploy\", is_flag=True, requires=[\"token\"])\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\core.py:3004: in __init__\n    super().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'. Did you mean 'required'?\n=========================== short test summary info ===========================\nFAILED tests/test_outputs.py::test_mutually_exclusive_rejects_both_options - ...\nFAILED tests/test_outputs.py::test_mutually_exclusive_ignores_false_negated_flag\nFAILED tests/test_outputs.py::test_requires_enforces_companion_option - TypeE...\nFAILED tests/test_outputs.py::test_requires_accepts_envvar_source - TypeError...\n============================== 4 failed in 1.32s =============================="
+      },
+      "oracle": {
+        "passed": 4,
+        "total": 4,
+        "reward": 1.0,
+        "log": "All feature tests passed!"
+      },
+      "mutations": [
+        {
+          "mutant_id": "M1",
+          "description": "Allow default options to trigger mutex conflict",
+          "killed": true,
+          "passed": 3,
+          "total": 4
+        },
+        {
+          "mutant_id": "M2",
+          "description": "Return UsageError instead of raising",
+          "killed": true,
+          "passed": 3,
+          "total": 4
+        },
+        {
+          "mutant_id": "M3",
+          "description": "Disable requires dependency check",
+          "killed": true,
+          "passed": 3,
+          "total": 4
+        }
+      ]
+    },
+    "click-02-group-aliases-prefix": {
+      "task_id": "click-02-group-aliases-prefix",
+      "nop": {
+        "passed": 0,
+        "total": 3,
+        "reward": 0.0,
+        "log": "============================= test session starts =============================\nplatform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\\Python314\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\user\\Downloads\\Innodata\\.repoforge_tmp\\demo_k9awv_pr\\click_demo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_outputs.py::test_command_aliases_dispatch_and_help FAILED     [ 33%]\ntests/test_outputs.py::test_alias_collision_raises_value_error FAILED    [ 66%]\ntests/test_outputs.py::test_prefix_match_unique_and_ambiguous FAILED     [100%]\n\n================================== FAILURES ===================================\n___________________ test_command_aliases_dispatch_and_help ____________________\ntests\\test_outputs.py:10: in test_command_aliases_dispatch_and_help\n    @cli.command(aliases=[\"st\", \"stat\"])\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\core.py:1853: in decorator\n    cmd: Command = command(*args, **kwargs)(f)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'\n___________________ test_alias_collision_raises_value_error ___________________\ntests\\test_outputs.py:33: in test_alias_collision_raises_value_error\n    @cli.command(aliases=[\"d\"])\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\core.py:1853: in decorator\n    cmd: Command = command(*args, **kwargs)(f)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'\n___________________ test_prefix_match_unique_and_ambiguous ____________________\ntests\\test_outputs.py:44: in test_prefix_match_unique_and_ambiguous\n    @click.group(allow_prefix_match=True)\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:248: in decorator\n    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\core.py:1743: in __init__\n    super().__init__(name, **kwargs)\nE   TypeError: Command.__init__() got an unexpected keyword argument 'allow_prefix_match'\n=========================== short test summary info ===========================\nFAILED tests/test_outputs.py::test_command_aliases_dispatch_and_help - TypeEr...\nFAILED tests/test_outputs.py::test_alias_collision_raises_value_error - TypeE...\nFAILED tests/test_outputs.py::test_prefix_match_unique_and_ambiguous - TypeEr...\n============================== 3 failed in 1.39s =============================="
+      },
+      "oracle": {
+        "passed": 3,
+        "total": 3,
+        "reward": 1.0,
+        "log": "All feature tests passed!"
+      },
+      "mutations": [
+        {
+          "mutant_id": "M1",
+          "description": "Return UsageError instead of raising",
+          "killed": true,
+          "passed": 2,
+          "total": 3
+        },
+        {
+          "mutant_id": "M2",
+          "description": "Break unique prefix match condition",
+          "killed": true,
+          "passed": 2,
+          "total": 3
+        },
+        {
+          "mutant_id": "M3",
+          "description": "Disable ambiguity error check",
+          "killed": true,
+          "passed": 2,
+          "total": 3
+        }
+      ]
+    },
+    "click-03-command-help-json": {
+      "task_id": "click-03-command-help-json",
+      "nop": {
+        "passed": 0,
+        "total": 2,
+        "reward": 0.0,
+        "log": "============================= test session starts =============================\nplatform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\\Python314\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\user\\Downloads\\Innodata\\.repoforge_tmp\\demo_91_9sbo_\\click_demo\nconfigfile: pyproject.toml\ncollecting ... collected 2 items\n\ntests/test_outputs.py::test_command_help_json_serializable_with_callables FAILED [ 50%]\ntests/test_outputs.py::test_group_to_help_dict_skips_hidden_commands FAILED [100%]\n\n================================== FAILURES ===================================\n_____________ test_command_help_json_serializable_with_callables ______________\ntests\\test_outputs.py:13: in test_command_help_json_serializable_with_callables\n    raw = ctx.get_help_json()\n          ^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Context' object has no attribute 'get_help_json'\n________________ test_group_to_help_dict_skips_hidden_commands ________________\ntests\\test_outputs.py:37: in test_group_to_help_dict_skips_hidden_commands\n    data = json.loads(cli.get_help_json(ctx, indent=None))\n                      ^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Group' object has no attribute 'get_help_json'. Did you mean: 'get_help_option'?\n=========================== short test summary info ===========================\nFAILED tests/test_outputs.py::test_command_help_json_serializable_with_callables\nFAILED tests/test_outputs.py::test_group_to_help_dict_skips_hidden_commands\n============================== 2 failed in 0.77s =============================="
+      },
+      "oracle": {
+        "passed": 2,
+        "total": 2,
+        "reward": 1.0,
+        "log": "All feature tests passed!"
+      },
+      "mutations": [
+        {
+          "mutant_id": "M1",
+          "description": "Include hidden commands in JSON schema",
+          "killed": true,
+          "passed": 1,
+          "total": 2
+        },
+        {
+          "mutant_id": "M2",
+          "description": "Omit usage string in JSON help schema",
+          "killed": true,
+          "passed": 0,
+          "total": 2
+        }
+      ]
+    },
+    "click-04-param-secret-redaction": {
+      "task_id": "click-04-param-secret-redaction",
+      "nop": {
+        "passed": 0,
+        "total": 3,
+        "reward": 0.0,
+        "log": "============================= test session starts =============================\nplatform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\\Python314\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\user\\Downloads\\Innodata\\.repoforge_tmp\\demo_pg45eaho\\click_demo\nconfigfile: pyproject.toml\ncollecting ... collected 3 items\n\ntests/test_outputs.py::test_bad_parameter_redacts_secret_value FAILED    [ 33%]\ntests/test_outputs.py::test_hide_input_enables_redaction_unless_overridden FAILED [ 66%]\ntests/test_outputs.py::test_context_to_info_dict_redact_secrets_nested_group FAILED [100%]\n\n================================== FAILURES ===================================\n___________________ test_bad_parameter_redacts_secret_value ___________________\ntests\\test_outputs.py:6: in test_bad_parameter_redacts_secret_value\n    @click.option(\"--pin\", type=click.INT, redact=True)\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\core.py:3004: in __init__\n    super().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'redact'\n_____________ test_hide_input_enables_redaction_unless_overridden _____________\ntests\\test_outputs.py:19: in test_hide_input_enables_redaction_unless_overridden\n    @click.option(\"--visible\", type=click.INT, hide_input=True, redact=False)\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\core.py:3004: in __init__\n    super().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'redact'\n____________ test_context_to_info_dict_redact_secrets_nested_group ____________\ntests\\test_outputs.py:38: in test_context_to_info_dict_redact_secrets_nested_group\n    @click.option(\"--token\", default=\"top-secret-default\", redact=True)\n     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\click\\core.py:3004: in __init__\n    super().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'redact'\n=========================== short test summary info ===========================\nFAILED tests/test_outputs.py::test_bad_parameter_redacts_secret_value - TypeE...\nFAILED tests/test_outputs.py::test_hide_input_enables_redaction_unless_overridden\nFAILED tests/test_outputs.py::test_context_to_info_dict_redact_secrets_nested_group\n============================== 3 failed in 1.10s =============================="
+      },
+      "oracle": {
+        "passed": 3,
+        "total": 3,
+        "reward": 1.0,
+        "log": "All feature tests passed!"
+      },
+      "mutations": [
+        {
+          "mutant_id": "M1",
+          "description": "Disable secret redaction in BadParameter",
+          "killed": true,
+          "passed": 1,
+          "total": 3
+        },
+        {
+          "mutant_id": "M2",
+          "description": "Disable hide_input auto-redaction",
+          "killed": true,
+          "passed": 0,
+          "total": 3
+        },
+        {
+          "mutant_id": "M3",
+          "description": "Disable redact_secrets masking in to_info_dict",
+          "killed": true,
+          "passed": 2,
+          "total": 3
+        }
+      ]
+    },
+    "click-05-command-lifecycle-hooks": {
+      "task_id": "click-05-command-lifecycle-hooks",
+      "nop": {
+        "passed": 0,
+        "total": 2,
+        "reward": 0.0,
+        "log": "============================= test session starts =============================\nplatform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\\Python314\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\user\\Downloads\\Innodata\\.repoforge_tmp\\demo_tjprtp_a\\click_demo\nconfigfile: pyproject.toml\ncollecting ... collected 2 items\n\ntests/test_outputs.py::test_before_and_after_invoke_hook_ordering_and_stats FAILED [ 50%]\ntests/test_outputs.py::test_execution_stats_records_failure_and_skips_after_hooks FAILED [100%]\n\n================================== FAILURES ===================================\n____________ test_before_and_after_invoke_hook_ordering_and_stats _____________\ntests\\test_outputs.py:15: in test_before_and_after_invoke_hook_ordering_and_stats\n    @greet.before_invoke\n     ^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Command' object has no attribute 'before_invoke'\n_________ test_execution_stats_records_failure_and_skips_after_hooks __________\ntests\\test_outputs.py:50: in test_execution_stats_records_failure_and_skips_after_hooks\n    @boom.after_invoke\n     ^^^^^^^^^^^^^^^^^\nE   AttributeError: 'Command' object has no attribute 'after_invoke'\n=========================== short test summary info ===========================\nFAILED tests/test_outputs.py::test_before_and_after_invoke_hook_ordering_and_stats\nFAILED tests/test_outputs.py::test_execution_stats_records_failure_and_skips_after_hooks\n============================== 2 failed in 0.89s =============================="
+      },
+      "oracle": {
+        "passed": 2,
+        "total": 2,
+        "reward": 1.0,
+        "log": "All feature tests passed!"
+      },
+      "mutations": [
+        {
+          "mutant_id": "M1",
+          "description": "Skip before_invoke hooks",
+          "killed": true,
+          "passed": 1,
+          "total": 2
+        },
+        {
+          "mutant_id": "M2",
+          "description": "Skip after_invoke hooks",
+          "killed": true,
+          "passed": 1,
+          "total": 2
+        },
+        {
+          "mutant_id": "M3",
+          "description": "Report succeeded=True on command failure",
+          "killed": true,
+          "passed": 1,
+          "total": 2
+        }
+      ]
+    }
+  }
+}
