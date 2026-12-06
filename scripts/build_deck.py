@@ -290,6 +290,7 @@ def _slide_content() -> list[dict]:
             "kind": "cover",
             "team": "Team Name : Pacers",
             "leader": "Team Leader Name : Sneha A",
+            "member": "Team Member : Sanjeev.V.M",
             "problem": (
                 "Problem Statement : Coding Task Factory - Build an automated, AST-guided pipeline on "
                 "pallets/click (8.5.1) that generates 5 distinct Harbor v0.25.x feature tasks with "
@@ -382,7 +383,7 @@ def _slide_content() -> list[dict]:
         },
         {
             "kind": "closing",
-            "footer": "Team Pacers  |  Leader: Sneha A  |  https://github.com/SnehaAnand21/repoforge-innodata",
+            "footer": "Team Pacers  |  Sneha A & Sanjeev.V.M  |  https://github.com/SnehaAnand21/repoforge-innodata",
         },
     ]
 
@@ -402,15 +403,16 @@ def build_pdf_on_official_template(slides: list[dict], diagrams: dict[str, Path]
             redact_area = pymupdf.Rect(18, 225, 702, 390)
             page.add_redact_annot(redact_area, fill=(1, 1, 1))
             page.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE)
-            page.insert_text((36, 254), slide["team"], fontsize=15, fontname="helv", color=c_navy)
-            page.insert_text((36, 282), slide["leader"], fontsize=15, fontname="helv", color=c_navy)
+            page.insert_text((36, 248), slide["team"], fontsize=14, fontname="helv", color=c_navy)
+            page.insert_text((36, 271), slide["leader"], fontsize=14, fontname="helv", color=c_navy)
+            page.insert_text((36, 294), slide["member"], fontsize=14, fontname="helv", color=c_navy)
             page.insert_textbox(
-                pymupdf.Rect(36, 300, 686, 384),
+                pymupdf.Rect(36, 308, 686, 386),
                 slide["problem"],
-                fontsize=12.5,
+                fontsize=12,
                 fontname="helv",
                 color=c_slate,
-                lineheight=1.28,
+                lineheight=1.24,
             )
         elif kind == "closing":
             # Keep official slide 11 artwork intact and place Team Pacers GitHub footer below the Thank you pill.
@@ -471,14 +473,15 @@ def build_pptx_on_official_template(slides: list[dict], diagrams: dict[str, Path
                 sp.getparent().remove(sp)
 
         if kind == "cover":
-            tb = slide.shapes.add_textbox(Inches(0.45), Inches(3.22), Inches(9.1), Inches(2.15))
+            tb = slide.shapes.add_textbox(Inches(0.45), Inches(3.15), Inches(9.1), Inches(2.25))
             tf = tb.text_frame
             tf.word_wrap = True
             for i, (txt, sz, bold, col) in enumerate(
                 [
-                    (sdata["team"], 15, True, p_navy),
-                    (sdata["leader"], 15, True, p_navy),
-                    (sdata["problem"], 12.5, False, p_slate),
+                    (sdata["team"], 14, True, p_navy),
+                    (sdata["leader"], 14, True, p_navy),
+                    (sdata["member"], 14, True, p_navy),
+                    (sdata["problem"], 12, False, p_slate),
                 ]
             ):
                 p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
@@ -486,7 +489,7 @@ def build_pptx_on_official_template(slides: list[dict], diagrams: dict[str, Path
                 p.font.size = Pt(sz)
                 p.font.bold = bold
                 p.font.color.rgb = col
-                p.space_after = Pt(6)
+                p.space_after = Pt(4)
         elif kind == "closing":
             tb = slide.shapes.add_textbox(Inches(0.75), Inches(4.88), Inches(8.6), Inches(0.45))
             tf = tb.text_frame
