@@ -4,14 +4,22 @@ from __future__ import annotations
 
 import json
 import shutil
+import subprocess
+import sys
+import tempfile
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-from repoforge.ast_analyzer import profile_repository
+from repoforge.ast_analyzer import copy_repo_snapshot, profile_repository
 from repoforge.cli import run_generate
-from repoforge.validator import save_validation_report, validate_task_package
+from repoforge.validator import (
+    _generate_mutants,
+    _run_pytest_nodes,
+    save_validation_report,
+    validate_task_package,
+)
 
 ROOT = Path(__file__).resolve().parent
 REPO_DIR = ROOT / "repos" / "click"
@@ -54,6 +62,67 @@ def _collect_status() -> dict[str, object]:
     }
 
 
+def run_live_feature_demo(task_id: str) -> dict[str, object]:
+    """Run live nop vs oracle feature tests + AST mutations for one task (~2s)."""
+    td = TASKS_DIR / task_id
+    if not td.exists():
+        raise FileNotFoundError(f"Task not found: {task_id}")
+
+    f2p_nodes = json.loads((td / "tests" / "fail_to_pass.json").read_text(encoding="utf-8"))
+    patch_text = (td / "solution" / "feature.patch").read_text(encoding="utf-8")
+    test_outputs_src = (td / "tests" / "test_outputs.py").read_text(encoding="utf-8")
+    extra_pp = ROOT / ".click_editable"
+
+    scratch_root = ROOT / ".repoforge_tmp"
+    scratch_root.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="demo_", dir=str(scratch_root), ignore_cleanup_errors=True) as tmp:
+        work_dir = Path(tmp) / "click_demo"
+        copy_repo_snapshot(REPO_DIR, work_dir)
+        (work_dir / "tests" / "test_outputs.py").write_text(test_outputs_src, encoding="utf-8")
+
+        nop_passed, nop_total, nop_log = _run_pytest_nodes(work_dir, extra_pp, f2p_nodes)
+
+        patch_file = Path(tmp) / "feature.patch"
+        patch_file.write_text(patch_text, encoding="utf-8")
+        subprocess.run(
+            ["git", "-c", "safe.directory=*", "-C", str(work_dir), "apply", str(patch_file)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+
+        ora_passed, ora_total, ora_log = _run_pytest_nodes(work_dir, extra_pp, f2p_nodes)
+
+        mutants_out = []
+        for mid, desc, mfile, orig_src, mut_src in _generate_mutants(work_dir, patch_text):
+            mfile.write_text(mut_src, encoding="utf-8")
+            mp, mt, _ = _run_pytest_nodes(work_dir, extra_pp, f2p_nodes)
+            mfile.write_text(orig_src, encoding="utf-8")
+            mutants_out.append(
+                {
+                    "mutant_id": mid,
+                    "description": desc,
+                    "killed": mp < mt,
+                    "passed": mp,
+                    "total": mt,
+                }
+            )
+
+    return {
+        "task_id": task_id,
+        "nop": {"passed": nop_passed, "total": nop_total, "reward": 0.0 if nop_passed < nop_total else 1.0, "log": nop_log},
+        "oracle": {"passed": ora_passed, "total": ora_total, "reward": 1.0 if ora_passed == ora_total else ora_passed / ora_total, "log": ora_log or "All feature tests passed!"},
+        "mutations": mutants_out,
+    }
+
+
+def _safe_task_id(raw: str) -> str | None:
+    task_id = raw.strip("/")
+    if not task_id or "/" in task_id or "\\" in task_id or ".." in task_id:
+        return None
+    return task_id
+
+
 class RepoForgeHandler(BaseHTTPRequestHandler):
     """Serve the responsive web UI and JSON API endpoints."""
 
@@ -87,8 +156,8 @@ class RepoForgeHandler(BaseHTTPRequestHandler):
             return
 
         if parsed.path.startswith("/api/task/"):
-            task_id = parsed.path[len("/api/task/") :].strip("/")
-            if not task_id or "/" in task_id or "\\" in task_id or ".." in task_id:
+            task_id = _safe_task_id(parsed.path[len("/api/task/") :])
+            if not task_id:
                 self._send_json({"error": "Invalid task id"}, status=400)
                 return
             td = TASKS_DIR / task_id
@@ -103,6 +172,7 @@ class RepoForgeHandler(BaseHTTPRequestHandler):
                     "task_toml": (td / "task.toml").read_text(encoding="utf-8"),
                     "dockerfile": (td / "environment" / "Dockerfile").read_text(encoding="utf-8"),
                     "test_outputs": (td / "tests" / "test_outputs.py").read_text(encoding="utf-8"),
+                    "test_sh": (td / "tests" / "test.sh").read_text(encoding="utf-8"),
                     "fail_to_pass": json.loads((td / "tests" / "fail_to_pass.json").read_text(encoding="utf-8")),
                     "pass_to_pass": json.loads((td / "tests" / "pass_to_pass.json").read_text(encoding="utf-8")),
                 }
@@ -131,6 +201,18 @@ class RepoForgeHandler(BaseHTTPRequestHandler):
             ]
             save_validation_report(results, REPORTS_DIR)
             self._send_json({"status": _collect_status()})
+            return
+
+        if parsed.path.startswith("/api/run-feature/"):
+            task_id = _safe_task_id(parsed.path[len("/api/run-feature/") :])
+            if not task_id:
+                self._send_json({"error": "Invalid task id"}, status=400)
+                return
+            try:
+                result = run_live_feature_demo(task_id)
+                self._send_json(result)
+            except FileNotFoundError:
+                self._send_json({"error": "Task not found"}, status=404)
             return
 
         self._send_json({"error": "Not found"}, status=404)
